@@ -13,7 +13,7 @@ This repository gives an AI coding agent (or a human reverse engineer) the instr
 
 ## A Note for Humans (Read This First)
 
-> **Warning:** This repository contains tools and instructions that enable an AI agent to rewrite and execute software on your car's engine computer. Doing this on a vehicle that someone will drive is **extremely risky and not advised**. Vehicle software undergoes serious testing by seasoned engineers. Don't make changes unless you are comfortable dealing with the worst possible outcome.
+> **Warning:** This repository contains tools and instructions that enable an AI agent to rewrite and execute software on your car's engine computer. Doing this on a vehicle that someone will drive is **extremely risky and not advised**. [Vehicle software undergoes serious testing by seasoned engineers](https://en.wikipedia.org/wiki/2009%E2%80%932011_Toyota_vehicle_recalls). Don't make changes unless you are comfortable dealing with the worst possible outcome.
 >
 > **DME Brick Risk:** Flashing an ECU is inherently risky, and this workflow modifies bootloader (CBOOT) and application software regions that can **permanently brick the DME** if something goes wrong (e.g., power loss, cable disconnect, or a bad patch). **Do not use this on a car that you rely on.**
 >
