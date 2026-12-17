@@ -11,11 +11,13 @@ This repo enumerates all of the levers that can be pulled, **but it does NOT tea
 **Current testing status:** At this moment, **only bench flashing** has been tested on physical **MSV70**, **MSV80**, and **MSD81** DMEs (see the [bench harness instructions](bench_harness/README.md) for how to wire one up). In-car flashing (`--in-car`) *should* work, but I don't have a way to test it on a vehicle at the moment.
 
 ### How to Use
-1. Clone this repo onto your PC and open it in an AI coding environment (Claude Code, Antigravity, etc.).
-2. Connect a **K+DCAN** cable to your PC (and have your own copy of BMW SP-Daten ready).
-3. Open a new session with your preferred AI agent in the project.
-4. Instruct it to set up the prerequisites (K+DCAN cable, emulation software, and SP-Daten).
-5. Connect to the DME (bench harness or car), instruct the agent to check the status of the DME, and ask it how to do whatever you want next.
+
+1. **Clone & open the repo:** Clone this repo onto your PC and open it in an AI coding environment (Claude Code, Antigravity, etc.).
+2. **Download SP-Daten / PSdZData:** Obtain your own copy of **BMW SP-Daten** for your E-series chassis (`E60`, `E65`, `E70`, `E83`, `E85`, or `E89` — note that E-series MSV70/MSV80/MSD80/81 files live in SP-Daten rather than F-series PSdZData).
+3. **Connect your interface:** Plug a **K+DCAN** cable (or USB-CAN / SocketCAN adapter) into your PC.
+4. **Start an AI session:** Open a new session with your preferred AI agent inside this project.
+5. **Set up prerequisites:** Instruct the agent to set up the prerequisites (K+DCAN cable, emulation software, and importing your SP-Daten files).
+6. **Connect & go:** Connect to the DME (bench harness or car), instruct the agent to check the status of the DME, and ask it how to do whatever you want next.
 
 ---
 
