@@ -1,0 +1,55 @@
+# Local user workspace (SP-Daten, L3 keys, SBOOT dumps, build outputs — NEVER COMMIT)
+workspace/*
+!workspace/.gitkeep
+
+# Python / virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Manufacturer firmware, keys, diagnostics, and ECU dumps (NEVER COMMIT)
+*.0pa
+*.0da
+*.0PA
+*.0DA
+*.bin
+*.BIN
+*.s19
+*.hex
+*.HEX
+*.prg
+*.PRG
+*.ipo
+*.IPO
+*.as2
+*.AS2
+*.da2
+*.DA2
+*.dat
+*.DAT
+*.his
+*.HIS
+*.hwh
+*.HWH
+*.ats
+*.ATS
+*.a2l
+*.A2L
+*.paf
+*.PAF
+*.odx*
+*.pdx
+*.sqlite
+*.db
+keys.json
+
+# Build artifacts & scratch
+dev_mode_enable/build/
+live_tune/build/
+emu/build/
+*.log
+*.tmp
+.DS_Store

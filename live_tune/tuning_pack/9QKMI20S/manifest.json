@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T00:29:40Z",
+  "profile": "9QKMI20S",
+  "program_id": "7602220A",
+  "cal_default": "S8608329.0da",
+  "inputs": {
+    "xdf": "xdf/MSV80_9QKMI20S_2MB_Full.xdf",
+    "bin": "xdf/msv80_9QKMI20S_8608448.bin",
+    "struct": "xdf/msv80_9QKMI20S_struct.json",
+    "matched": "xdf/msv80_9QKMI20S_ported.json",
+    "ram_syms": null,
+    "kwp_ev": null,
+    "code_ev": null,
+    "emu_ev": null,
+    "bench_ev": null,
+    "wake_ev": null
+  },
+  "hardware_constraints": {
+    "cpu": "Infineon TriCore TC1796",
+    "live_service_sid": "0xBA",
+    "ovram_base": "0xC000C000",
+    "ovc_slots": 16,
+    "ovc_slot_size_bytes": 512,
+    "cal_l2_forbidden_ranges": [
+      {
+        "start": "0x80042BE4",
+        "end": "0x80043608",
+        "uncached_start": "0xA0042BE4",
+        "uncached_end": "0xA0043608"
+      }
+    ],
+    "mon_code_ranges": [
+      {
+        "start": "0x80095000",
+        "end": "0x8009B000"
+      },
+      {
+        "start": "0x800F4000",
+        "end": "0x800F5000"
+      }
+    ]
+  },
+  "stats": {
+    "total_signals": 342,
+    "signals_by_role": {
+      "axis_internal": 342
+    },
+    "inferred_axis_signals": 342,
+    "kwp_verified_signals": 0,
+    "total_named_tables": 1432,
+    "tier1_tuning_tables": 853,
+    "tier1_tables_with_axis_ram": 535,
+    "all_tables_with_axis_ram": 1008,
+    "all_tables_with_output_ram": 616,
+    "l2_protected_tables": 53,
+    "tuning_scalars": 1142,
+    "l2_protected_scalars": 81,
+    "elapsed_sec": 4.31
+  }
+}

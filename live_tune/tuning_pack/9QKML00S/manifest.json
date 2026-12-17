@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T00:29:36Z",
+  "profile": "9QKML00S",
+  "program_id": "7639564A",
+  "cal_default": "S8614163.0da",
+  "inputs": {
+    "xdf": "xdf/MSV80_9QKML00S_2MB_Full.xdf",
+    "bin": "xdf/msv80_9QKML00S_8614162.bin",
+    "struct": "xdf/msv80_9QKML00S_struct.json",
+    "matched": "xdf/msv80_9QKML00S_matched.json",
+    "ram_syms": "xdf/msv80_9QKML00S_ram_syms.json",
+    "kwp_ev": "xdf/msv80_9QKML00S_kwp_evidence.json",
+    "code_ev": "xdf/msv80_9QKML00S_code_evidence.json",
+    "emu_ev": "xdf/msv80_9QKML00S_emu_evidence.json",
+    "bench_ev": "xdf/msv80_9QKML00S_bench_evidence.json",
+    "wake_ev": "xdf/msv80_9QKML00S_dormant_wakeup.json"
+  },
+  "hardware_constraints": {
+    "cpu": "Infineon TriCore TC1796",
+    "live_service_sid": "0xBA",
+    "ovram_base": "0xC000C000",
+    "ovc_slots": 16,
+    "ovc_slot_size_bytes": 512,
+    "cal_l2_forbidden_ranges": [
+      {
+        "start": "0x80042F20",
+        "end": "0x80043944",
+        "uncached_start": "0xA0042F20",
+        "uncached_end": "0xA0043944"
+      }
+    ],
+    "mon_code_ranges": [
+      {
+        "start": "0x80095000",
+        "end": "0x8009B000"
+      },
+      {
+        "start": "0x800F4000",
+        "end": "0x800F5000"
+      }
+    ]
+  },
+  "stats": {
+    "total_signals": 1455,
+    "signals_by_role": {
+      "axis_internal": 284,
+      "other": 85,
+      "thermal_oil": 57,
+      "airflow_load": 17,
+      "mode_flag": 56,
+      "torque_throttle": 27,
+      "core_sensor": 27,
+      "ignition_knock": 27,
+      "fuel_trim": 43,
+      "vanos_vvt_disa": 38,
+      "dtc_flag": 397,
+      "dtc_status": 397
+    },
+    "inferred_axis_signals": 284,
+    "kwp_verified_signals": 276,
+    "total_named_tables": 1480,
+    "tier1_tuning_tables": 1058,
+    "tier1_tables_with_axis_ram": 680,
+    "all_tables_with_axis_ram": 1002,
+    "all_tables_with_output_ram": 642,
+    "l2_protected_tables": 53,
+    "tuning_scalars": 1518,
+    "l2_protected_scalars": 95,
+    "elapsed_sec": 4.61
+  }
+}

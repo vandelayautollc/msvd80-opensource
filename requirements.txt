@@ -1,0 +1,4 @@
+# Core emulation & TriCore/PowerPC disassembly dependencies
+# Note: SocketCAN and FTDI K+DCAN transports use Python stdlib only (zero extra packages).
+unicorn==2.1.4
+capstone>=5.0.3,<6.0

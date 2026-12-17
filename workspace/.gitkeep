@@ -1,0 +1,6 @@
+# User-local working directory (gitignored).
+# Populated by tools/setup_daten.py and tools/dump_sboot.py:
+#   workspace/daten/     - User-provided SP-Daten .0pa / .0da / .DAT / .HIS / .HWH files
+#   workspace/keys.json  - Level 3 RSA-512 keys extracted from user's SGIDC.as2
+#   workspace/sboot/     - Target DME SBOOT dumps (NEVER share or commit — contains VIN/OTP/ISN!)
+#   workspace/build/     - Generated flash payloads and emulated images

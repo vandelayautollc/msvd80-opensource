@@ -1,0 +1,16 @@
+[project]
+name = "msvd80-opensource"
+version = "0.1.0"
+description = "Open-source right-to-repair emulator, dev-mode enable, live-tuning (SID 0xBA), and XDF reference suite for BMW MSV70 / MSV80 / MSV80.1 / MSD80 / MSD81 DMEs"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "unicorn>=2.1.4,<3.0",
+    "capstone>=5.0.3,<6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
