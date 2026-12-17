@@ -65,7 +65,7 @@ python3 dev_mode_enable/validate_msv70_emulator.py
 ```
 
 ### Step 5 — Flash Dev-Mode CBOOT (+ Optional `--live-tune`) to Hardware
-Connect a **13.5–14.5 V** stabilized power supply (bench PSU or automotive battery maintainer). For in-car OBD-II flashing, set **KL15 ignition ON, engine OFF** and always pass `--in-car`:
+Expect a dev-mode enable flash to take approximately **15–20 minutes** (longer if also installing `--live-tune` in two passes). Connect a **13.5–14.5 V** stabilized power supply (bench PSU or automotive battery charger — **mandatory for in-car flashing** so battery voltage cannot sag mid-flash). For in-car OBD-II flashing, set **KL15 ignition ON, engine OFF** and always pass `--in-car`:
 
 ```bash
 # Option A: Dev-mode CBOOT + matching calibration (Stage 1 -> Stage 2)

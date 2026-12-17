@@ -16,6 +16,8 @@ This repository gives an AI coding agent (or a human reverse engineer) the instr
 > **Warning:** This repository contains tools and instructions that enable an AI agent to rewrite and execute software on your car's engine computer. Doing this on a vehicle that someone will drive is **extremely risky and not advised**. Vehicle software undergoes serious testing by seasoned engineers. Don't make changes unless you are comfortable dealing with the worst possible outcome.
 >
 > **DME Brick Risk:** Flashing an ECU is inherently risky, and this workflow modifies bootloader (CBOOT) and application software regions that can **permanently brick the DME** if something goes wrong (e.g., power loss, cable disconnect, or a bad patch). **Do not use this on a car that you rely on.**
+>
+> **Flash Time & Power Reminder:** A dev-mode enable flash (full program + calibration) takes approximately **15–20 minutes**. If you attempt this in-car, a **stabilized battery charger / power supply (13.5–14.5 V) MUST be connected** for the entire flash — a voltage drop mid-flash can brick the DME.
 
 The instructions in this repo give you full control over BMW **MSV70**, **MSV80**, and **MSD80/81** engine control units (DMEs). They provide a starting point for whatever you want to build next — *"clone this DME"*, *"make an app that flashes tunes"*, *"flash a 3-stage intake manifold calibration"*, *"work with me to re-tune after I went single turbo"*, *"reprogram this DME to be a development board that flushes my toilet"* — you can do it all.
 
@@ -103,7 +105,7 @@ Open-source right-to-repair reverse-engineering, emulation, development-mode ena
 - **Independent Project / No Affiliation:** This project is an independent reverse-engineering effort and is **not** affiliated with, endorsed by, or supported by BMW AG, Siemens, Continental, or Infineon. All trademarks belong to their respective owners.
 - **Right-to-Repair / User-Owned Hardware Only:** Intended strictly for lawful right-to-repair research, diagnostics, emulation, and servicing on vehicles and ECUs you own or are explicitly authorized to service. Comply with all applicable local emissions, safety, and road-use regulations.
 - **Reverse-Engineered Reference Material:** All XDF definitions, RAM signal dictionaries, Tuning Control Packs, and disassembly notes are reverse-engineered from firmware analysis, emulation, and bench testing — **not** official factory documentation. Confidence levels vary by item; see [docs/XDF_DISCLAIMER.md](docs/XDF_DISCLAIMER.md).
-- **Hardware & Brick Risk:** Flashing a DME carries inherent risk of permanently bricking the ECU if power drops, wiring fails, or incompatible/bad software is written. **Always validate changes in the Unicorn emulator first**, verify `.0pa` + `.0da` SWID compatibility with `tools/compat_lookup.py`, and use a stabilized **13.5–14.5 V** power supply / battery maintainer during every flash.
+- **Hardware & Brick Risk:** Flashing a DME carries inherent risk of permanently bricking the ECU if power drops, wiring fails, or incompatible/bad software is written. **Always validate changes in the Unicorn emulator first**, verify `.0pa` + `.0da` SWID compatibility with `tools/compat_lookup.py`, plan for **~15–20 minutes** on a dev-mode enable flash, and keep a stabilized **13.5–14.5 V** power supply / battery charger connected for the entire flash.
 
 ## License
 
