@@ -72,7 +72,7 @@ Log out and back in (or replug the cable) and confirm `cat /sys/bus/usb-serial/d
 
 ## 4. Cable & DME Smoke Test (Read-Only)
 
-With your DME powered on the bench (12.5–13.5 V, `15WUP` ON, 120 Ω resistor across PT-CAN H/L) or in-car (KL15 ignition ON, engine OFF):
+With your DME powered on the bench (12.5–13.5 V, `15WUP` ON) or in-car (KL15 ignition ON, engine OFF):
 
 ```bash
 python3 dev_mode_enable/flash_dev_mode.py --kdcan /dev/ttyUSB0 --inspect
@@ -84,6 +84,6 @@ A healthy cable + DME immediately prints the DME family, installed CBOOT CRC-32 
 - **No response / timeout on `--inspect`:**
   1. Check `cat /sys/bus/usb-serial/devices/ttyUSB0/latency_timer` is `1`.
   2. Verify pin 7–8 switch is in **D-CAN (unbridged)** position.
-  3. On bench: verify `+12 V` on OBD Pin 16 (cable LED lit), `+12 V` on `X60002` Pin 1 (`15WUP`), and **~120 Ω** resistance across PT-CAN H/L (`X60001` Pins 14 ↔ 1) with power OFF.
+  3. On bench: verify `+12 V` on OBD Pin 16 (cable LED lit) and `+12 V` on `X60002` Pin 1 (`15WUP`).
   4. Try swapping PT-CAN H / L if you see zero bus traffic (inverted CAN H/L produces silent timeouts).
 - **Random disconnects mid-flash:** Check that `ModemManager` is not probing `/dev/ttyUSB0`, power supply is ≥ 13.5 V, and FTDI latency timer is `1`.

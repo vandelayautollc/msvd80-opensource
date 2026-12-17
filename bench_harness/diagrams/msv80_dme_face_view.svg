@@ -311,10 +311,11 @@
   <text x="1203" y="570" text-anchor="middle" class="pin-w" style="font-size:11px;">PT-CAN H</text>
   <text x="1250" y="570" class="lbl-sm">← <tspan font-weight="700">X60001 Pin 14</tspan> (BL/RT)</text>
 
-  <rect x="1180" y="594" width="245" height="68" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
-  <text x="1302" y="614" text-anchor="middle" class="mono" style="fill:#854d0e;">REQUIRED: 120 Ω RESISTOR</text>
-  <text x="1302" y="632" text-anchor="middle" class="lbl-xs" style="fill:#78350f;">Place directly across PT-CAN H &amp; PT-CAN L</text>
-  <text x="1302" y="648" text-anchor="middle" class="lbl-xs" style="fill:#78350f;">(DME has NO internal CAN termination)</text>
+  <!-- Direct K+DCAN Connection Info Box -->
+  <rect x="1180" y="594" width="245" height="68" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="1302" y="614" text-anchor="middle" class="mono" style="fill:#14532d;">DIRECT K+DCAN WIRING</text>
+  <text x="1302" y="632" text-anchor="middle" class="lbl-xs" style="fill:#166534;">K+DCAN cable has built-in 120 Ω termination</text>
+  <text x="1302" y="648" text-anchor="middle" class="lbl-xs" style="fill:#166534;">Connect directly — no external resistor needed</text>
 
   <rect x="1180" y="674" width="245" height="74" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
   <text x="1192" y="693" class="lbl" style="fill:#1e3a8a;">Option A: SocketCAN / USB-CAN</text>
@@ -349,9 +350,9 @@
   <text x="532" y="994" class="lbl-xs">— only wire <tspan font-weight="700">Pin 5</tspan>; leave <tspan font-weight="700">Pin 3</tspan> open (safe for MSV70/80/MSD8x).</text>
 
   <rect x="980" y="908" width="444" height="102" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="994" y="928" class="lbl" style="fill:#1d4ed8;">3. Confirm Small Pin 1/14 End &amp; CAN Resistance</text>
+  <text x="994" y="928" class="lbl" style="fill:#1d4ed8;">3. Confirm Small Pin 1/14 End &amp; PT-CAN Wiring</text>
   <text x="994" y="946" class="lbl-xs">On both X60001 (top) &amp; X60002 (bottom), <tspan font-weight="700">Pins 1 &amp; 14</tspan></text>
   <text x="994" y="961" class="lbl-xs">are the leftmost column (immediately next to X60003);</text>
   <text x="994" y="976" class="lbl-xs">the vertical plastic keying blade is at the far right (13/26).</text>
-  <text x="994" y="994" class="lbl-xs">Meter X60001 pin 14 ↔ pin 1 (power OFF): <tspan font-weight="700">~120 Ω</tspan> (or ~60 Ω).</text>
+  <text x="994" y="994" class="lbl-xs">Connect X60001 Pins 14 &amp; 1 straight to K+DCAN OBD Pins 6 &amp; 14.</text>
 </svg>

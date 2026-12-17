@@ -13,7 +13,7 @@ This repo enumerates all of the levers that can be pulled, **but it does NOT tea
 ### How to Use
 
 1. **Clone & open the repo:** Clone this repo onto your PC and open it in an AI coding environment (Claude Code, Antigravity, etc.).
-2. **Download SP-Daten / PSdZData:** Obtain your own copy of **BMW SP-Daten** for your E-series chassis (`E60`, `E65`, `E70`, `E83`, `E85`, or `E89` — note that E-series MSV70/MSV80/MSD80/81 files live in SP-Daten rather than F-series PSdZData).
+2. **Download BMW SP-Daten:** Obtain your own copy of **BMW SP-Daten** for your E-series chassis (`E60`, `E65`, `E70`, `E83`, `E85`, or `E89`). *(Do not download F-series PSdZData — E-series MSV70/MSV80/MSD80/81 files live in SP-Daten only.)*
 3. **Connect your interface:** Plug a **K+DCAN** cable (or USB-CAN / SocketCAN adapter) into your PC.
 4. **Start an AI session:** Open a new session with your preferred AI agent inside this project.
 5. **Set up prerequisites:** Instruct the agent to set up the prerequisites (K+DCAN cable, emulation software, and importing your SP-Daten files).

@@ -160,29 +160,16 @@
   <polyline points="320,472 440,472 440,337 465,337" class="w-gnd"/>
   <circle cx="465" cy="337" r="4" class="node-gnd"/>
 
-  <!-- PT-CAN TRUNK + MANDATORY 120 OHM TERMINATION -->
+  <!-- PT-CAN DIRECT TRUNK (K+DCAN cable provides internal 120 ohm termination) -->
   <line x1="910" y1="509" x2="1055" y2="509" class="w-canh"/>
   <line x1="910" y1="532" x2="1055" y2="532" class="w-canl"/>
 
-  <rect x="942" y="388" width="108" height="60" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
-  <text x="996" y="405" text-anchor="middle" class="mono" style="fill:#854d0e;">120 Ω TERM</text>
-  <text x="996" y="419" text-anchor="middle" class="lbl-xs" style="fill:#854d0e;font-weight:700;">REQUIRED!</text>
-  <line x1="956" y1="432" x2="972" y2="432" stroke="#0f172a" stroke-width="2"/>
-  <rect x="972" y="424" width="48" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-  <line x1="1020" y1="432" x2="1036" y2="432" stroke="#0f172a" stroke-width="2"/>
-  <polyline points="956,432 956,456 974,456 974,509" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
-  <circle cx="974" cy="509" r="4.5" class="node-canh"/>
-  <polyline points="1036,432 1036,456 1018,456 1018,503" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M 1018 503 A 6 6 0 0 1 1018 515" fill="none" stroke="#e11d48" stroke-width="2.4"/>
-  <line x1="1018" y1="515" x2="1018" y2="532" stroke="#e11d48" stroke-width="2.4"/>
-  <circle cx="1018" cy="532" r="4.5" class="node-canl"/>
-
-  <rect x="926" y="294" width="142" height="84" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="997" y="313" text-anchor="middle" class="lbl-xs" style="fill:#92400e;font-weight:700;">No Internal Resistor</text>
-  <text x="997" y="329" text-anchor="middle" class="lbl-xs" style="fill:#78350f;">In-car PT-CAN 120 Ω</text>
-  <text x="997" y="343" text-anchor="middle" class="lbl-xs" style="fill:#78350f;">resistors live in DSC +</text>
-  <text x="997" y="357" text-anchor="middle" class="lbl-xs" style="fill:#78350f;">EKP/KGM/EMF, NOT in</text>
-  <text x="997" y="371" text-anchor="middle" class="lbl-xs" style="fill:#78350f;">the BMW DME.</text>
+  <rect x="924" y="346" width="136" height="94" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="992" y="366" text-anchor="middle" class="lbl-xs" style="fill:#14532d;font-weight:700;">Direct K+DCAN Wiring</text>
+  <text x="992" y="384" text-anchor="middle" class="lbl-xs" style="fill:#166534;">No external resistor</text>
+  <text x="992" y="399" text-anchor="middle" class="lbl-xs" style="fill:#166534;">needed — K+DCAN</text>
+  <text x="992" y="414" text-anchor="middle" class="lbl-xs" style="fill:#166534;">cables include internal</text>
+  <text x="992" y="429" text-anchor="middle" class="lbl-xs" style="fill:#166534;">120 Ω termination.</text>
 
   <!-- RIGHT: DIAGNOSTIC INTERFACE OPTIONS -->
   <circle cx="1055" cy="509" r="4.5" class="node-canh"/>
@@ -336,6 +323,6 @@
   <rect x="30" y="868" width="1385" height="94" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
   <text x="48" y="891" class="lbl" style="fill:#991b1b;">Pre-Power Multimeter Sanity Checks (Mandatory Before Applying 12V!)</text>
   <text x="48" y="911" class="lbl-sm" style="fill:#7f1d1d;">1. <tspan font-weight="700">Confirm X60003 Polarity:</tspan> With heatsink UP, Pins 1 &amp; 2 (+12V) are the <tspan font-weight="700">bottom two blades below the wider gap</tspan>; Pin 5 (GND) is top-left. Confirm Pins 1 &amp; 2 do NOT read 0 Ω to Pin 5.</text>
-  <text x="48" y="929" class="lbl-sm" style="fill:#7f1d1d;">2. <tspan font-weight="700">Check CAN Termination:</tspan> With power OFF and harness attached, measure across PT-CAN H (X60001 pin 14) and PT-CAN L (X60001 pin 1): expect ~120 Ω (or ~60 Ω if adapter also terminates).</text>
+  <text x="48" y="929" class="lbl-sm" style="fill:#7f1d1d;">2. <tspan font-weight="700">Direct K+DCAN Connection:</tspan> Wire PT-CAN H (X60001 pin 14) → OBD pin 6 and PT-CAN L (X60001 pin 1) → OBD pin 14 directly — no external resistor is needed with a K+DCAN cable.</text>
   <text x="48" y="947" class="lbl-sm" style="fill:#7f1d1d;">3. <tspan font-weight="700">Universal Multi-DME Safety:</tspan> Leaving X60003 Pin 3 unconnected and wiring only Pin 5 for GND works identically on MSV70, MSV80/MSV80.1, MSD80, and MSD81 (large 88-pin bay left empty).</text>
 </svg>
