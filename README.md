@@ -14,6 +14,8 @@ This repository gives an AI coding agent (or a human reverse engineer) the instr
 ## A Note for Humans (Read This First)
 
 > **Warning:** This repository contains tools and instructions that enable an AI agent to rewrite and execute software on your car's engine computer. Doing this on a vehicle that someone will drive is **extremely risky and not advised**. Vehicle software undergoes serious testing by seasoned engineers. Don't make changes unless you are comfortable dealing with the worst possible outcome.
+>
+> **DME Brick Risk:** Flashing an ECU is inherently risky, and this workflow modifies bootloader (CBOOT) and application software regions that can **permanently brick the DME** if something goes wrong (e.g., power loss, cable disconnect, or a bad patch). **Do not use this on a car that you rely on.**
 
 The instructions in this repo give you full control over BMW **MSV70**, **MSV80**, and **MSD80/81** engine control units (DMEs). They provide a starting point for whatever you want to build next — *"clone this DME"*, *"make an app that flashes tunes"*, *"flash a 3-stage intake manifold calibration"*, *"work with me to re-tune after I went single turbo"*, *"reprogram this DME to be a development board that flushes my toilet"* — you can do it all.
 
