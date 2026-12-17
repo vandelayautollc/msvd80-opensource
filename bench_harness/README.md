@@ -8,6 +8,8 @@ The **exact same 6-wire harness** has been verified directly on physical **MSV70
 - **Direct DME Male-Header Face View (Zero Mirroring Needed):** [msv80_dme_face_view.png](diagrams/msv80_dme_face_view.png) · [SVG](diagrams/msv80_dme_face_view.svg)
 - **Standalone 6-Wire Bench Wiring Diagram:** [msv80_bench_wiring.png](diagrams/msv80_bench_wiring.png) · [SVG](diagrams/msv80_bench_wiring.svg)
 
+![Direct DME Male-Header Pinout & 6-Wire Bench Routing (Heatsink UP)](diagrams/msv80_dme_face_view.png)
+
 ![Real hardware bench harness wired to small 58-pin DME bay](photos/bench_harness_wired.jpg)
 
 ---
