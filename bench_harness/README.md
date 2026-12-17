@@ -40,9 +40,9 @@ Looking **straight into the DME male pins** with the **ribbed aluminum heatsink 
 | **`X60003`** (6-pin black wide blades) | **Bottom-right** (below wider gap) | **2** | Supply, Terminal 87 (`Kl. 87`) | **+12 V switched** (Ignition toggle ON) |
 | **`X60003`** (6-pin black wide blades) | **Middle-left** (above wider gap) | **3** | *(Family-dependent)* | **LEAVE UNCONNECTED** (universal multi-DME safety) |
 | **`X60003`** (6-pin black wide blades) | **Top-left** (above wider gap) | **5** | Ground, Terminal 31 (`Kl. 31`) | **Bench PSU GND (-)** *(Pins 4 & 6 are internally commoned)* |
-| **`X60001`** (Upper 26-pin, **black** plug) | **Top-left** (next to `X60003`) | **1** | **PT-CAN Low** (`PT_CAN_L`) | **CAN_L** (or OBD-II **Pin 14**) |
-| **`X60001`** (Upper 26-pin, **black** plug) | **Bottom-left** (next to `X60003`) | **14** | **PT-CAN High** (`PT_CAN_H`) | **CAN_H** (or OBD-II **Pin 6**) |
-| **`X60002`** (Lower 26-pin, **white/grey** plug) | **Top-left** (next to `X60003`) | **1** | Terminal 15 Wake-Up (`15WUP`) | **+12 V switched** (tied with Kl. 87 on Ignition toggle) |
+| **`X60001`** (Upper 26-pin, **black** plug) | **Bottom-left** (next to `X60003`) | **1** | **PT-CAN Low** (`PT_CAN_L`) | **CAN_L** (or OBD-II **Pin 14**) |
+| **`X60001`** (Upper 26-pin, **black** plug) | **Top-left** (next to `X60003`) | **14** | **PT-CAN High** (`PT_CAN_H`) | **CAN_H** (or OBD-II **Pin 6**) |
+| **`X60002`** (Lower 26-pin, **white/grey** plug) | **Bottom-left** (next to `X60003`) | **1** | Terminal 15 Wake-Up (`15WUP`) | **+12 V switched** (tied with Kl. 87 on Ignition toggle) |
 
 ---
 

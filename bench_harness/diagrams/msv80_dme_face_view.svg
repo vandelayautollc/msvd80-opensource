@@ -111,19 +111,19 @@
   <rect x="866" y="285" width="28" height="24" rx="2" fill="#dc2626"/><text x="880" y="301" text-anchor="middle" class="pin-w">1</text>
   <rect x="910" y="285" width="28" height="24" rx="2" fill="#ea580c"/><text x="924" y="301" text-anchor="middle" class="pin-w">2</text>
 
-  <!-- X60001 (Top 2x13 = 26p, Right of X60003 — BLACK plug) -->
+  <!-- X60001 (Top 2x13 = 26p, Right of X60003 — BLACK plug; Pin 14 TOP-LEFT, Pin 1 BOTTOM-LEFT) -->
   <rect x="960" y="198" width="400" height="58" rx="4" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
-  <rect x="970" y="206" width="24" height="19" rx="2" fill="#e11d48"/><text x="982" y="219" text-anchor="middle" class="pin-w" style="font-size:10px;">1</text>
-  <rect x="970" y="230" width="24" height="19" rx="2" fill="#2563eb"/><text x="982" y="243" text-anchor="middle" class="pin-w" style="font-size:10px;">14</text>
+  <rect x="970" y="206" width="24" height="19" rx="2" fill="#2563eb"/><text x="982" y="219" text-anchor="middle" class="pin-w" style="font-size:10px;">14</text>
+  <rect x="970" y="230" width="24" height="19" rx="2" fill="#e11d48"/><text x="982" y="243" text-anchor="middle" class="pin-w" style="font-size:10px;">1</text>
   <text x="1175" y="222" text-anchor="middle" class="lbl" style="fill:#93c5fd;">X60001 (Top 2 × 13 · Black plug)</text>
-  <text x="1175" y="242" text-anchor="middle" class="lbl-xs" style="fill:#bfdbfe;">Pin 1 = PT-CAN L · Pin 14 = PT-CAN H · Pins 13/26 at right →</text>
+  <text x="1175" y="242" text-anchor="middle" class="lbl-xs" style="fill:#bfdbfe;">Pin 14 (top-left) = PT-CAN H · Pin 1 (bottom-left) = PT-CAN L</text>
 
-  <!-- X60002 (Bottom 2x13 = 26p, Right of X60003 — WHITE/GREY plug) -->
+  <!-- X60002 (Bottom 2x13 = 26p, Right of X60003 — WHITE/GREY plug; Pin 14 TOP-LEFT, Pin 1 BOTTOM-LEFT) -->
   <rect x="960" y="262" width="400" height="58" rx="4" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
-  <rect x="970" y="270" width="24" height="19" rx="2" fill="#16a34a"/><text x="982" y="283" text-anchor="middle" class="pin-w" style="font-size:10px;">1</text>
-  <rect x="970" y="294" width="24" height="19" rx="2" fill="#334155" stroke="#64748b"/><text x="982" y="307" text-anchor="middle" class="pin-w" style="font-size:9px;fill:#94a3b8;">14</text>
+  <rect x="970" y="270" width="24" height="19" rx="2" fill="#334155" stroke="#64748b"/><text x="982" y="283" text-anchor="middle" class="pin-w" style="font-size:9px;fill:#94a3b8;">14</text>
+  <rect x="970" y="294" width="24" height="19" rx="2" fill="#16a34a"/><text x="982" y="307" text-anchor="middle" class="pin-w" style="font-size:10px;">1</text>
   <text x="1175" y="286" text-anchor="middle" class="lbl" style="fill:#86efac;">X60002 (Bottom 2 × 13 · White/Grey plug)</text>
-  <text x="1175" y="306" text-anchor="middle" class="lbl-xs" style="fill:#bbf7d0;">Pin 1 = 15WUP (+12V Wake-Up) · All other pins unused</text>
+  <text x="1175" y="306" text-anchor="middle" class="lbl-xs" style="fill:#bbf7d0;">Pin 1 (bottom-left) = 15WUP (+12V Wake-Up) · All other pins unused</text>
 
   <!-- Bottom label bar -->
   <text x="465" y="366" text-anchor="middle" class="lbl" style="fill:#64748b;">◀ LEFT BAY (Wide · 88 pins) — NOT USED ON BENCH ▶</text>
@@ -192,10 +192,11 @@
   <text x="1094" y="517" text-anchor="end" class="lbl-xs" style="fill:#94a3b8;">Keying Blade →</text>
   <rect x="1084" y="534" width="10" height="86" rx="2" fill="#64748b" stroke="#cbd5e1" stroke-width="1"/>
 
-  <rect x="610" y="534" width="30" height="36" rx="5" fill="#e11d48" stroke="#fecdd3" stroke-width="2"/>
-  <text x="625" y="556" text-anchor="middle" class="pin-w" style="font-size:13px;">1</text>
-  <rect x="610" y="584" width="30" height="36" rx="5" fill="#2563eb" stroke="#bfdbfe" stroke-width="2"/>
-  <text x="625" y="606" text-anchor="middle" class="pin-w" style="font-size:13px;">14</text>
+  <!-- Active Pin 14 (TOP-LEFT = PT-CAN H) & Pin 1 (BOTTOM-LEFT = PT-CAN L) -->
+  <rect x="610" y="534" width="30" height="36" rx="5" fill="#2563eb" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="625" y="556" text-anchor="middle" class="pin-w" style="font-size:13px;">14</text>
+  <rect x="610" y="584" width="30" height="36" rx="5" fill="#e11d48" stroke="#fecdd3" stroke-width="2"/>
+  <text x="625" y="606" text-anchor="middle" class="pin-w" style="font-size:13px;">1</text>
 
   <g fill="#1e293b" stroke="#475569" stroke-width="1.2">
     <rect x="646" y="534" width="30" height="36" rx="3"/><rect x="682" y="534" width="30" height="36" rx="3"/>
@@ -212,12 +213,12 @@
     <rect x="1006" y="584" width="30" height="36" rx="3"/><rect x="1042" y="584" width="30" height="36" rx="3"/>
   </g>
   <g text-anchor="middle" class="pin-d" style="fill:#94a3b8;">
-    <text x="661" y="556">2</text><text x="697" y="556">3</text><text x="733" y="556">4</text><text x="769" y="556">5</text>
-    <text x="805" y="556">6</text><text x="841" y="556">7</text><text x="877" y="556">8</text><text x="913" y="556">9</text>
-    <text x="949" y="556">10</text><text x="985" y="556">11</text><text x="1021" y="556">12</text><text x="1057" y="556">13</text>
-    <text x="661" y="606">15</text><text x="697" y="606">16</text><text x="733" y="606">17</text><text x="769" y="606">18</text>
-    <text x="805" y="606">19</text><text x="841" y="606">20</text><text x="877" y="606">21</text><text x="913" y="606">22</text>
-    <text x="949" y="606">23</text><text x="985" y="606">24</text><text x="1021" y="606">25</text><text x="1057" y="606">26</text>
+    <text x="661" y="556">15</text><text x="697" y="556">16</text><text x="733" y="556">17</text><text x="769" y="556">18</text>
+    <text x="805" y="556">19</text><text x="841" y="556">20</text><text x="877" y="556">21</text><text x="913" y="556">22</text>
+    <text x="949" y="556">23</text><text x="985" y="556">24</text><text x="1021" y="556">25</text><text x="1057" y="556">26</text>
+    <text x="661" y="606">2</text><text x="697" y="606">3</text><text x="733" y="606">4</text><text x="769" y="606">5</text>
+    <text x="805" y="606">6</text><text x="841" y="606">7</text><text x="877" y="606">8</text><text x="913" y="606">9</text>
+    <text x="949" y="606">10</text><text x="985" y="606">11</text><text x="1021" y="606">12</text><text x="1057" y="606">13</text>
   </g>
 
   <!-- RIGHT-BOTTOM: X60002 (2x13 SMALL PINS, WHITE/GREY PLUG) -->
@@ -226,17 +227,18 @@
   <text x="1094" y="679" text-anchor="end" class="lbl-xs" style="fill:#94a3b8;">Keying Blade →</text>
   <rect x="1084" y="696" width="10" height="86" rx="2" fill="#64748b" stroke="#cbd5e1" stroke-width="1"/>
 
-  <rect x="610" y="696" width="30" height="36" rx="5" fill="#16a34a" stroke="#bbf7d0" stroke-width="2"/>
-  <text x="625" y="718" text-anchor="middle" class="pin-w" style="font-size:13px;">1</text>
+  <!-- Active Pin 1 (BOTTOM-LEFT = 15WUP) -->
+  <rect x="610" y="746" width="30" height="36" rx="5" fill="#16a34a" stroke="#bbf7d0" stroke-width="2"/>
+  <text x="625" y="768" text-anchor="middle" class="pin-w" style="font-size:13px;">1</text>
 
   <g fill="#1e293b" stroke="#475569" stroke-width="1.2">
+    <rect x="610" y="696" width="30" height="36" rx="3"/>
     <rect x="646" y="696" width="30" height="36" rx="3"/><rect x="682" y="696" width="30" height="36" rx="3"/>
     <rect x="718" y="696" width="30" height="36" rx="3"/><rect x="754" y="696" width="30" height="36" rx="3"/>
     <rect x="790" y="696" width="30" height="36" rx="3"/><rect x="826" y="696" width="30" height="36" rx="3"/>
     <rect x="862" y="696" width="30" height="36" rx="3"/><rect x="898" y="696" width="30" height="36" rx="3"/>
     <rect x="934" y="696" width="30" height="36" rx="3"/><rect x="970" y="696" width="30" height="36" rx="3"/>
     <rect x="1006" y="696" width="30" height="36" rx="3"/><rect x="1042" y="696" width="30" height="36" rx="3"/>
-    <rect x="610" y="746" width="30" height="36" rx="3"/>
     <rect x="646" y="746" width="30" height="36" rx="3"/><rect x="682" y="746" width="30" height="36" rx="3"/>
     <rect x="718" y="746" width="30" height="36" rx="3"/><rect x="754" y="746" width="30" height="36" rx="3"/>
     <rect x="790" y="746" width="30" height="36" rx="3"/><rect x="826" y="746" width="30" height="36" rx="3"/>
@@ -245,13 +247,13 @@
     <rect x="1006" y="746" width="30" height="36" rx="3"/><rect x="1042" y="746" width="30" height="36" rx="3"/>
   </g>
   <g text-anchor="middle" class="pin-d" style="fill:#94a3b8;">
-    <text x="661" y="718">2</text><text x="697" y="718">3</text><text x="733" y="718">4</text><text x="769" y="718">5</text>
-    <text x="805" y="718">6</text><text x="841" y="718">7</text><text x="877" y="718">8</text><text x="913" y="718">9</text>
-    <text x="949" y="718">10</text><text x="985" y="718">11</text><text x="1021" y="718">12</text><text x="1057" y="718">13</text>
-    <text x="625" y="768">14</text>
-    <text x="661" y="768">15</text><text x="697" y="768">16</text><text x="733" y="768">17</text><text x="769" y="768">18</text>
-    <text x="805" y="768">19</text><text x="841" y="768">20</text><text x="877" y="768">21</text><text x="913" y="768">22</text>
-    <text x="949" y="768">23</text><text x="985" y="768">24</text><text x="1021" y="768">25</text><text x="1057" y="768">26</text>
+    <text x="625" y="718">14</text>
+    <text x="661" y="718">15</text><text x="697" y="718">16</text><text x="733" y="718">17</text><text x="769" y="718">18</text>
+    <text x="805" y="718">19</text><text x="841" y="718">20</text><text x="877" y="718">21</text><text x="913" y="718">22</text>
+    <text x="949" y="718">23</text><text x="985" y="718">24</text><text x="1021" y="718">25</text><text x="1057" y="718">26</text>
+    <text x="661" y="768">2</text><text x="697" y="768">3</text><text x="733" y="768">4</text><text x="769" y="768">5</text>
+    <text x="805" y="768">6</text><text x="841" y="768">7</text><text x="877" y="768">8</text><text x="913" y="768">9</text>
+    <text x="949" y="768">10</text><text x="985" y="768">11</text><text x="1021" y="768">12</text><text x="1057" y="768">13</text>
   </g>
 
   <!-- ======================================================================= -->
@@ -289,27 +291,27 @@
   <text x="56" y="795" class="lbl-sm">→ Tie to <tspan font-weight="700">Ignition Toggle Switch (+12V)</tspan></text>
   <text x="56" y="813" class="lbl-xs">Mandatory! Without +12V here PT-CAN stays asleep.</text>
   <text x="56" y="827" class="lbl-xs">(Optional: also tie to OBD-II Pin 1 for Kl.15 sense)</text>
-  <polyline points="364,795 374,795 374,854 590,854 590,714 610,714" class="w-grn"/>
-  <circle cx="610" cy="714" r="4.5" fill="#16a34a"/>
+  <polyline points="364,795 374,795 374,854 590,854 590,764 610,764" class="w-grn"/>
+  <circle cx="610" cy="764" r="4.5" fill="#16a34a"/>
 
-  <!-- RIGHT BOX: PT-CAN (500 kbps) + 120 OHM TERMINATION -> X60001 Pin 1 & Pin 14 -->
-  <polyline points="625,534 625,444 1148,444 1148,520 1165,520" class="w-canl"/>
-  <circle cx="625" cy="534" r="4.5" fill="#e11d48"/>
-  <polyline points="610,602 590,602 590,454 1136,454 1136,566 1165,566" class="w-canh"/>
-  <circle cx="610" cy="602" r="4.5" fill="#2563eb"/>
+  <!-- RIGHT BOX: PT-CAN (500 kbps) -> X60001 Pin 14 (TOP-LEFT, CAN H) & Pin 1 (BOTTOM-LEFT, CAN L) -->
+  <polyline points="625,534 625,444 1148,444 1148,520 1165,520" class="w-canh"/>
+  <circle cx="625" cy="534" r="4.5" fill="#2563eb"/>
+  <polyline points="610,602 590,602 590,454 1136,454 1136,566 1165,566" class="w-canl"/>
+  <circle cx="610" cy="602" r="4.5" fill="#e11d48"/>
 
   <rect x="1165" y="464" width="275" height="384" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
   <rect x="1165" y="464" width="275" height="34" rx="8" fill="#1d4ed8"/>
   <rect x="1165" y="486" width="275" height="12" fill="#1d4ed8"/>
   <text x="1180" y="486" class="lbl" style="fill:#ffffff;font-size:13px;">PT-CAN Bus (500 kbps)</text>
 
-  <rect x="1165" y="508" width="76" height="24" rx="3" fill="#e11d48"/>
-  <text x="1203" y="524" text-anchor="middle" class="pin-w" style="font-size:11px;">PT-CAN L</text>
-  <text x="1250" y="524" class="lbl-sm">← <tspan font-weight="700">X60001 Pin 1</tspan> (RT)</text>
+  <rect x="1165" y="508" width="76" height="24" rx="3" fill="#2563eb"/>
+  <text x="1203" y="524" text-anchor="middle" class="pin-w" style="font-size:11px;">PT-CAN H</text>
+  <text x="1250" y="524" class="lbl-sm">← <tspan font-weight="700">X60001 Pin 14</tspan> (top-left)</text>
 
-  <rect x="1165" y="554" width="76" height="24" rx="3" fill="#2563eb"/>
-  <text x="1203" y="570" text-anchor="middle" class="pin-w" style="font-size:11px;">PT-CAN H</text>
-  <text x="1250" y="570" class="lbl-sm">← <tspan font-weight="700">X60001 Pin 14</tspan> (BL/RT)</text>
+  <rect x="1165" y="554" width="76" height="24" rx="3" fill="#e11d48"/>
+  <text x="1203" y="570" text-anchor="middle" class="pin-w" style="font-size:11px;">PT-CAN L</text>
+  <text x="1250" y="570" class="lbl-sm">← <tspan font-weight="700">X60001 Pin 1</tspan> (bot-left)</text>
 
   <!-- Direct K+DCAN Connection Info Box -->
   <rect x="1180" y="594" width="245" height="68" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>

@@ -263,9 +263,9 @@
   <rect x="360" y="658" width="510" height="178" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
   <text x="615" y="678" text-anchor="middle" class="lbl" style="fill:#1e3a8a;">X60001 (Upper 26-Pin Black Plug · PT-CAN)</text>
   <rect x="386" y="704" width="458" height="78" rx="5" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-  <!-- Pin 1 (top-left) & Pin 14 (bot-left) -->
-  <rect x="398" y="714" width="24" height="26" rx="4" fill="#e11d48" stroke="#fecdd3" stroke-width="1.5"/>
-  <rect x="398" y="746" width="24" height="26" rx="4" fill="#2563eb" stroke="#bfdbfe" stroke-width="1.5"/>
+  <!-- Pin 14 (top-left = PT-CAN H) & Pin 1 (bot-left = PT-CAN L) -->
+  <rect x="398" y="714" width="24" height="26" rx="4" fill="#2563eb" stroke="#bfdbfe" stroke-width="1.5"/>
+  <rect x="398" y="746" width="24" height="26" rx="4" fill="#e11d48" stroke="#fecdd3" stroke-width="1.5"/>
   <g fill="#334155" stroke="#64748b" stroke-width="1.1">
     <rect x="430" y="714" width="24" height="26" rx="2"/><rect x="462" y="714" width="24" height="26" rx="2"/>
     <rect x="494" y="714" width="24" height="26" rx="2"/><rect x="526" y="714" width="24" height="26" rx="2"/>
@@ -282,27 +282,27 @@
   </g>
   <!-- Keying blade on right (13/26 end) -->
   <rect x="818" y="714" width="12" height="58" rx="2" fill="#94a3b8"/>
-  <text x="410" y="731" text-anchor="middle" class="pin-num" style="font-size:11px;">1</text>
-  <text x="410" y="763" text-anchor="middle" class="pin-num" style="font-size:11px;">14</text>
-  <text x="794" y="731" text-anchor="middle" class="mono-sm" style="fill:#cbd5e1;">13</text>
-  <text x="794" y="763" text-anchor="middle" class="mono-sm" style="fill:#cbd5e1;">26</text>
+  <text x="410" y="731" text-anchor="middle" class="pin-num" style="font-size:11px;">14</text>
+  <text x="410" y="763" text-anchor="middle" class="pin-num" style="font-size:11px;">1</text>
+  <text x="794" y="731" text-anchor="middle" class="mono-sm" style="fill:#cbd5e1;">26</text>
+  <text x="794" y="763" text-anchor="middle" class="mono-sm" style="fill:#cbd5e1;">13</text>
   <text x="410" y="800" text-anchor="middle" class="lbl-xs">Next to X60003</text>
   <text x="794" y="800" text-anchor="middle" class="lbl-xs">Keying blade end</text>
-  <text x="615" y="822" text-anchor="middle" class="lbl-xs"><tspan fill="#be123c" font-weight="700">Pin 1 = PT-CAN L</tspan> · <tspan fill="#1d4ed8" font-weight="700">Pin 14 = PT-CAN H</tspan> (leftmost column)</text>
+  <text x="615" y="822" text-anchor="middle" class="lbl-xs"><tspan fill="#1d4ed8" font-weight="700">Pin 14 (top-left) = PT-CAN H</tspan> · <tspan fill="#be123c" font-weight="700">Pin 1 (bot-left) = PT-CAN L</tspan></text>
 
-  <!-- X60002 26-Pin Face (LOWER, WHITE/GREY PLUG — Pin 1 on TOP-LEFT next to X60003) -->
+  <!-- X60002 26-Pin Face (LOWER, WHITE/GREY PLUG — Pin 1 on BOTTOM-LEFT next to X60003) -->
   <rect x="888" y="658" width="510" height="178" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
   <text x="1143" y="678" text-anchor="middle" class="lbl" style="fill:#14532d;">X60002 (Lower 26-Pin White/Grey Plug · 15WUP)</text>
   <rect x="914" y="704" width="458" height="78" rx="5" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-  <rect x="926" y="714" width="24" height="26" rx="4" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.5"/>
+  <rect x="926" y="746" width="24" height="26" rx="4" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.5"/>
   <g fill="#334155" stroke="#64748b" stroke-width="1.1">
+    <rect x="926" y="714" width="24" height="26" rx="2"/>
     <rect x="958" y="714" width="24" height="26" rx="2"/><rect x="990" y="714" width="24" height="26" rx="2"/>
     <rect x="1022" y="714" width="24" height="26" rx="2"/><rect x="1054" y="714" width="24" height="26" rx="2"/>
     <rect x="1086" y="714" width="24" height="26" rx="2"/><rect x="1118" y="714" width="24" height="26" rx="2"/>
     <rect x="1150" y="714" width="24" height="26" rx="2"/><rect x="1182" y="714" width="24" height="26" rx="2"/>
     <rect x="1214" y="714" width="24" height="26" rx="2"/><rect x="1246" y="714" width="24" height="26" rx="2"/>
     <rect x="1278" y="714" width="24" height="26" rx="2"/><rect x="1310" y="714" width="24" height="26" rx="2"/>
-    <rect x="926" y="746" width="24" height="26" rx="2"/>
     <rect x="958" y="746" width="24" height="26" rx="2"/><rect x="990" y="746" width="24" height="26" rx="2"/>
     <rect x="1022" y="746" width="24" height="26" rx="2"/><rect x="1054" y="746" width="24" height="26" rx="2"/>
     <rect x="1086" y="746" width="24" height="26" rx="2"/><rect x="1118" y="746" width="24" height="26" rx="2"/>
@@ -311,13 +311,13 @@
     <rect x="1278" y="746" width="24" height="26" rx="2"/><rect x="1310" y="746" width="24" height="26" rx="2"/>
   </g>
   <rect x="1346" y="714" width="12" height="58" rx="2" fill="#94a3b8"/>
-  <text x="938" y="731" text-anchor="middle" class="pin-num" style="font-size:11px;">1</text>
-  <text x="938" y="763" text-anchor="middle" class="mono-sm" style="fill:#94a3b8;">14</text>
-  <text x="1322" y="731" text-anchor="middle" class="mono-sm" style="fill:#cbd5e1;">13</text>
-  <text x="1322" y="763" text-anchor="middle" class="mono-sm" style="fill:#cbd5e1;">26</text>
+  <text x="938" y="731" text-anchor="middle" class="mono-sm" style="fill:#94a3b8;">14</text>
+  <text x="938" y="763" text-anchor="middle" class="pin-num" style="font-size:11px;">1</text>
+  <text x="1322" y="731" text-anchor="middle" class="mono-sm" style="fill:#cbd5e1;">26</text>
+  <text x="1322" y="763" text-anchor="middle" class="mono-sm" style="fill:#cbd5e1;">13</text>
   <text x="938" y="800" text-anchor="middle" class="lbl-xs">Next to X60003</text>
   <text x="1322" y="800" text-anchor="middle" class="lbl-xs">Keying blade end</text>
-  <text x="1143" y="822" text-anchor="middle" class="lbl-xs"><tspan fill="#15803d" font-weight="700">Pin 1 = 15WUP (+12V wake-up)</tspan> · All other X60002 pins unconnected</text>
+  <text x="1143" y="822" text-anchor="middle" class="lbl-xs"><tspan fill="#15803d" font-weight="700">Pin 1 (bot-left) = 15WUP (+12V wake-up)</tspan> · All other X60002 pins open</text>
 
   <!-- FOOTER: PRE-POWER SAFETY & METER CHECKS -->
   <rect x="30" y="868" width="1385" height="94" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
