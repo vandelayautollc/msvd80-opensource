@@ -2,6 +2,8 @@
 
 Objective, hardware- and disassembly-verified facts for engineers and AI agents reverse engineering or modifying BMW Siemens/Continental **MSV80, MSV80.1, MSD80, and MSD81** (Infineon TriCore **SAK-TC1796**) firmware (with MSV70 MPC563 notes at the end).
 
+> **Disclaimer:** All memory maps, addresses, checksum ranges, and register notes below are reverse-engineered from specific SP-Daten software revisions and are provided **"AS IS"** with **no guarantee of accuracy or completeness** across all firmware builds. Always verify addresses against your own target binary in Ghidra/disassembly and test in Unicorn before flashing hardware.
+
 ---
 
 ## 1. TC1796 Memory Map (MSV80 / MSV80.1 / MSD80 / MSD81)

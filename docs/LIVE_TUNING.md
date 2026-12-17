@@ -2,6 +2,8 @@
 
 `live_tune/` provides a minimal, dev-mode-preserving ASW modification for **MSV80 (`9QKML00S`, `9QKMI20S`), MSD80 (`4DCI8A0S`), and MSD81 (`4CCIJE0S`, `4CCIMC0S`)** that adds a custom KWP2000 diagnostic service (`SID 0xBA` → positive response `0xFA`) without altering any OEM diagnostic or OBD-II service.
 
+> **Disclaimer:** Provided **"AS IS"** with no warranty and **no guarantee of accuracy or engine safety**. Live memory writes (`POKE`/`CALL`) and overlay edits (`OVC_MAP`) can cause immediate engine stall, limp mode, or mechanical damage if applied incorrectly. Always validate in Unicorn first, respect Level-2 forbidden ranges, and monitor safety channels at your own risk.
+
 ---
 
 ## 1. How Hardware Live Tuning Works (TC1796 DMU OVC)

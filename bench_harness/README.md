@@ -2,6 +2,8 @@
 
 Wiring diagrams, real-hardware reference photo, and bring-up instructions for talking to a standalone **BMW MSV70, MSV80, MSV80.1, MSD80, or MSD81** DME on the bench.
 
+> **Disclaimer:** These pinouts and diagrams are provided **"AS IS"** with no guarantee of accuracy across every model year, market, or hardware variant. Miswiring power or ground can **permanently destroy a DME or cable**. Always verify pin numbers and continuity with a multimeter before applying 12 V — use strictly at your own risk.
+
 The **exact same 6-wire harness** has been verified directly on physical **MSV70, MSV80, and MSD81** DMEs:
 
 - **Real Hardware Bench Photo (Ribbed Heatsink UP):** [bench_harness_wired.jpg](photos/bench_harness_wired.jpg)

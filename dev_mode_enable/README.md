@@ -2,6 +2,8 @@
 
 Emulator-validated right-to-repair development-mode enable (RSA-table redirect + permanent CBOOT OTP-check override) and UDS flashing CLI for **MSV70, MSV80, MSD80, and MSD81**.
 
+> **Disclaimer & Brick Risk:** Provided **"AS IS"** with no warranty or guarantee of accuracy or safety. Flashing modifies bootloader (`CBOOT`) and program flash regions and can **permanently brick your DME** if interrupted or misconfigured. Currently only **bench flashing** has been tested on physical MSV70, MSV80, and MSD81 DMEs (`--in-car` is untested on a live vehicle). Validate in Unicorn first and use strictly at your own risk.
+
 See [docs/ORDER_OF_OPERATIONS.md](../docs/ORDER_OF_OPERATIONS.md) and [docs/COMPATIBILITY.md](../docs/COMPATIBILITY.md) before flashing hardware.
 
 ## Prerequisites

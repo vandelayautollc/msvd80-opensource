@@ -2,9 +2,9 @@
 
 ## Important Notice on Accuracy & Confidence
 
-All TunerPro `.xdf` files in [`xdf/`](../xdf/) and all Tuning Control Packs in [`live_tune/tuning_pack/`](../live_tune/tuning_pack/) (`signals.json`, `tuning_tables.json`, `all_tables.json`, `tuning_scalars.json`, `control_loops.md`) are **reverse-engineered reference materials** produced via TriCore disassembly, cross-version code alignment, Unicorn emulation, OEM KWP2000 DID cross-checks, and hardware-in-the-loop bench testing.
+> **Disclaimer:** All XDF definitions, RAM signal dictionaries, and Tuning Control Packs are provided **"AS IS"** with **no warranty and no guarantee of accuracy, completeness, or engine safety**. They are reverse-engineered research artifacts — **not** official BMW, Siemens, or Continental documentation. Use strictly at your own risk.
 
-**They are NOT official BMW, Siemens, or Continental factory documentation.**
+All TunerPro `.xdf` files in [`xdf/`](../xdf/) and all Tuning Control Packs in [`live_tune/tuning_pack/`](../live_tune/tuning_pack/) (`signals.json`, `tuning_tables.json`, `all_tables.json`, `tuning_scalars.json`, `control_loops.md`) are **reverse-engineered reference materials** produced via TriCore disassembly, cross-version code alignment, Unicorn emulation, OEM KWP2000 DID cross-checks, and hardware-in-the-loop bench testing.
 
 ### Confidence Tiers & What They Mean
 Every entry carries verification metadata (in XDF descriptions and Tuning Control Pack JSON fields):
