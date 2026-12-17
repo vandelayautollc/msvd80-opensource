@@ -1,5 +1,16 @@
 # msvd80-opensource
 
+**An open-source AI-agent workspace for full software and calibration development on BMW MSV70, MSV80, MSV80.1, MSD80, and MSD81 DMEs.**
+
+This repository gives an AI coding agent (or a human reverse engineer) the instructions, scripts, CPU emulators, and reverse-engineered reference maps needed to inspect, unlock, modify, validate, and flash BMW E-series Siemens/Continental engine control units covering the **N51, N52, N53, and N54** engines:
+
+- **Emulate before you flash:** Unicorn TriCore (`TC1796`) and PowerPC (`MPC563`) emulators to test bootloader, application software (ASW), and calibration changes offline before touching hardware.
+- **Unlock & flash over K+DCAN or SocketCAN:** End-to-end development-mode enable (RSA-table redirect + permanent CBOOT patch) and multi-DME checksum tools (`CRC-32/MPEG-2` + runtime 64-bit Level-2 monitoring checksums).
+- **Live tune & extend ASW:** A custom `SID 0xBA` peek/poke and TC1796 hardware overlay (`DMU OVC`) live-tuning service, paired with 20 validated TunerPro XDFs, compact AI-ready Tuning Control Packs, and objective TC1796/MPC563 reverse-engineering docs.
+- **Bring your own SP-Daten:** Zero manufacturer binaries or cryptographic keys are included — automated setup scripts extract everything locally from your own copy of BMW SP-Daten.
+
+---
+
 ## A Note for Humans (Read This First)
 
 > **Warning:** This repository contains tools and instructions that enable an AI agent to rewrite and execute software on your car's engine computer. Doing this on a vehicle that someone will drive is **extremely risky and not advised**. Vehicle software undergoes serious testing by seasoned engineers. Don't make changes unless you are comfortable dealing with the worst possible outcome.
