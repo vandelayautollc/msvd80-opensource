@@ -8,6 +8,8 @@ The instructions in this repo give you full control over BMW **MSV70**, **MSV80*
 
 This repo enumerates all of the levers that can be pulled, **but it does NOT teach an AI how to properly calibrate an engine.** If you're using an AI to live-tune your car, model choice matters!
 
+The `-opensource` application software doesn't include any extra features like launch control or map switching — the only addition included is a peek/poke (`SID 0xBA`) feature to aid in live tuning and software development.
+
 **Current testing status:** At this moment, **only bench flashing** has been tested on physical **MSV70**, **MSV80**, and **MSD81** DMEs (see the [bench harness instructions](bench_harness/README.md) for how to wire one up). In-car flashing (`--in-car`) *should* work, but I don't have a way to test it on a vehicle at the moment.
 
 ### How to Use
