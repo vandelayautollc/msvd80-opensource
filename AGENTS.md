@@ -54,9 +54,16 @@ Follow this exact sequence for any new target DME:
 1. **Environment & SP-Daten Setup:**
    - `./scripts/setup_env.sh` → verifies Unicorn 2.1.4 TriCore + PPC32 + Capstone + 16-bit `LD.H` bug workaround.
    - `python3 tools/setup_daten.py --sp-daten /path/to/SP-Daten --symlink` → imports `.0pa`/`.0da`/`.DAT`/`.HIS`/`.HWH` and extracts Level 3 RSA-512 keys (`AA0188`/`AB0238`/`AB0240`) from `SGIDC.as2` into `workspace/keys.json`.
-2. **Read-Only DME Inspection:**
+2. **Read-Only DME Inspection & Variant Coding Backup (Recommended):**
    - `python3 dev_mode_enable/flash_dev_mode.py --kdcan /dev/ttyUSB0 --inspect`
    - Record current CBOOT state (`stock` vs `dev_mode_ours`), family, and ZB.
+   - Back up the DME's `0x3xxx` variant coding (DFLASH/NVM, not PFLASH) into gitignored `workspace/coding/` before flashing — useful if a full program flash sets DTC `2FA3` (*Codierung fehlt*) or when transferring coding onto a donor DME:
+     ```bash
+     python3 tools/variant_coding.py --kdcan /dev/ttyUSB0 read
+     ```
+     - Uses Default Session KWP2000 `SID 0x22` / `SID 0x2E` (no Level 3 auth; requires ASW running, KL15 ON, engine OFF).
+     - `0x30xx` DIDs (`MIL`, `KAT`, `VMAX`, `LEISTUNGSSTUFE`, `PROTOKOLL`) are locked after **10 operating hours** on production DMEs; `0x32xx` DIDs (`OEL`, `IGR`, `XENON`, `SPA`, `BZE`, `COD_3240`, `ASMOT`) and `0x3FFF` (`CODIERSTATUS`, written **last** to commit NVM and clear `2FA3`) remain freely writable.
+     - Restore after flashing with `python3 tools/variant_coding.py --kdcan /dev/ttyUSB0 write <backup.json>` (or `clear-2fa3` to only re-commit `0x3FFF`).
 3. **Emulate Dev-Mode Enable (Before Touching Hardware):**
    - TC1796: `python3 dev_mode_enable/validate_emulator.py --opa <target.0pa>`
    - MSV70: `python3 dev_mode_enable/validate_msv70_emulator.py`

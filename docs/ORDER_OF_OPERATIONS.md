@@ -40,11 +40,17 @@ python3 tools/setup_daten.py --sp-daten /path/to/SP-Daten --symlink
 python3 tools/setup_daten.py --verify
 ```
 
-### Step 2 — Read-Only DME Inspection
+### Step 2 — Read-Only DME Inspection & Variant Coding Backup
 Verify physical communication, DME family, OTP status, and whether dev-mode CBOOT is already installed:
 ```bash
 python3 dev_mode_enable/flash_dev_mode.py --kdcan /dev/ttyUSB0 --inspect
 ```
+
+**Recommended — Back up variant coding before flashing:** Although variant coding lives in DFLASH/NVM (separate from PFLASH) and normally survives PFLASH flashes untouched, a full program flash or cross-revision upgrade can occasionally trigger DTC `2FA3` (*Codierung fehlt*), and donor DME swaps require transferring equipment coding. Capture a snapshot into gitignored `workspace/coding/` (requires ASW running, KL15 ON, engine OFF; no Level 3 auth needed):
+```bash
+python3 tools/variant_coding.py --kdcan /dev/ttyUSB0 read
+```
+After flashing, you can diff (`variant_coding.py --kdcan /dev/ttyUSB0 diff <backup.json>`), restore writable `0x32xx` DIDs + commit `0x3FFF` (`variant_coding.py --kdcan /dev/ttyUSB0 write <backup.json>`), or re-commit `0x3FFF` only to clear `2FA3` (`variant_coding.py --kdcan /dev/ttyUSB0 clear-2fa3`). Note that `0x30xx` DIDs (`MIL`, `KAT`, `VMAX`, `LEISTUNGSSTUFE`, `PROTOKOLL`) are factory-locked after 10 operating hours; `write` skips them by default unless `--include-locked` is passed.
 
 ### Step 3 — Identify Compatible `.0pa` and `.0da`
 Resolve your DME's current ZB number through BMW's `.HIS`/`.DAT` tables:

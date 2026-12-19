@@ -9,6 +9,7 @@ and user-dumped target DME SBOOT images) live outside version control in `worksp
   MSVD80_SBOOT_DIR  -> default: <repo>/workspace/sboot
   MSVD80_KEYS_FILE  -> default: <repo>/workspace/keys.json
   MSVD80_BUILD_DIR  -> default: <repo>/workspace/build
+  MSVD80_CODING_DIR -> default: <repo>/workspace/coding
 """
 from __future__ import annotations
 
@@ -32,6 +33,10 @@ def keys_file() -> Path:
 
 def build_dir() -> Path:
     return Path(os.environ.get("MSVD80_BUILD_DIR", str(REPO_ROOT / "workspace" / "build")))
+
+
+def coding_dir() -> Path:
+    return Path(os.environ.get("MSVD80_CODING_DIR", str(REPO_ROOT / "workspace" / "coding")))
 
 
 def daten_path(*parts: str) -> Path:
