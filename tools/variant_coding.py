@@ -270,6 +270,8 @@ def _probe_ecu_meta(client) -> dict[str, Any]:
             pname = str(client.profile_name)
             if pname.startswith("9QK"):
                 meta["family"] = "MSV80"
+            elif pname.startswith("9RK"):
+                meta["family"] = "MSV801"
             elif pname.startswith("4DC"):
                 meta["family"] = "MSD80"
             elif pname.startswith("4CC"):

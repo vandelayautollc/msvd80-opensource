@@ -1,6 +1,6 @@
 # Live Tuning, Peek/Poke & RAM-Stub Subsystem (`live_tune/`)
 
-Adds a minimal custom KWP2000 diagnostic service (**`SID 0xBA` → `0xFA`**) to **MSV80 (`9QKML00S`, `9QKMI20S`), MSD80 (`4DCI8A0S`), and MSD81 (`4CCIJE0S`, `4CCIMC0S`)** ASW for zero-flash-wear TC1796 DMU Hardware Overlay (`OVC`) live map editing, arbitrary `PEEK`/`POKE`, and executable PSPR RAM stubs.
+Adds a minimal custom KWP2000 diagnostic service (**`SID 0xBA` → `0xFA`**) to **MSV80 (`9QKML00S`, `9QKMI20S`), MSV80.1 (`9RKML00S`, `9RKMI20S`), MSD80 (`4DCI8A0S`), and MSD81 (`4CCIJE0S`, `4CCIMC0S`)** ASW for zero-flash-wear TC1796 DMU Hardware Overlay (`OVC`) live map editing, arbitrary `PEEK`/`POKE`, and executable PSPR RAM stubs.
 
 Full protocol, Level-2 forbidden ranges, and safety guardrails: **[docs/LIVE_TUNING.md](../docs/LIVE_TUNING.md)**.
 

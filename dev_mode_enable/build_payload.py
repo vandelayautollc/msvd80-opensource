@@ -66,15 +66,38 @@ CAL_VERIFIED_MAGIC_ADDR = 0x8007FD00
 CAL_VERIFIED_MAGIC = 0x48249042
 CBOOT_META_MAGIC = 0x90244842
 
-# Machine-code-verified CBOOT profiles for supported MSV80 / MSD80 / MSD81 programs.
+# Machine-code-verified CBOOT profiles for supported MSV80 / MSV80.1 / MSD80 / MSD81 programs.
 PROFILES: dict[str, dict] = {
     "9QKML00S": {
         "name": "9QKML00S",
         "auth_family": "MSV80",
         "program_id": "7639564A",
+        "cboot_swid": "6577995274",
+        "swid_marker": "9QK",
         "description": "MSV80 program 7639564A / 9QKML00S (2010 US E9x 328i N52KP)",
         "opa_default": str(daten_path("MSV80", "program_0pa", "7639564A.0pa")),
         "cal_default": str(daten_path("MSV80", "cal_0da", "S8614163.0da")),
+        "cboot_entry": 0x800121A8,
+        "patches": (
+            (0x14A12 - 0x0C000, b"\x14\xff", b"\xda\x00"),  # 31 09 02: ld.bu d15,[a15] -> mov d15,#0
+            (0x14CB6 - 0x0C000, b"\x14\xff", b"\xda\x00"),  # 31 09 04: ld.bu d15,[a15] -> mov d15,#0
+        ),
+        "rsa_verify_pc": 0x80015F40,
+        "rsa_verify_ret_pc": 0x80014B4C,
+        "erase_status_pc": 0x8000FCAA,
+        "sboot_reset_pc": 0x8001A2DA,
+        "boot_asw_jump_pc": 0x800192A8,
+        "cboot_loop_pc": 0x80019482,
+    },
+    "9RKML00S": {
+        "name": "9RKML00S",
+        "auth_family": "MSV80",
+        "program_id": "7639647A",
+        "cboot_swid": "6577995271",
+        "swid_marker": "9RK",
+        "description": "MSV80.1 program 7639647A / 9RKML00S (E89 Era-2 MSV80.1)",
+        "opa_default": str(daten_path("MSV801", "program_0pa", "7639647A.0pa")),
+        "cal_default": str(daten_path("MSV801", "cal_0da", "S8614019.0da")),
         "cboot_entry": 0x800121A8,
         "patches": (
             (0x14A12 - 0x0C000, b"\x14\xff", b"\xda\x00"),  # 31 09 02: ld.bu d15,[a15] -> mov d15,#0
@@ -91,9 +114,32 @@ PROFILES: dict[str, dict] = {
         "name": "9QKMI20S",
         "auth_family": "MSV80",
         "program_id": "7602220A",
+        "cboot_swid": "6577995268",
+        "swid_marker": "9QK",
         "description": "MSV80 program 7602220A / 9QKMI20S (E60 / E70 / E83 / E89 Era-1 MSV80)",
         "opa_default": str(daten_path("MSV80", "program_0pa", "7602220A.0pa")),
         "cal_default": str(daten_path("MSV80", "cal_0da", "S8608329.0da")),
+        "cboot_entry": 0x80017C4A,
+        "patches": (
+            (0x12C8A - 0x0C000, b"\x14\xff", b"\xda\x00"),  # 31 09 02: ld.bu d15,[a15] -> mov d15,#0
+            (0x12F2E - 0x0C000, b"\x14\xff", b"\xda\x00"),  # 31 09 04: ld.bu d15,[a15] -> mov d15,#0
+        ),
+        "rsa_verify_pc": 0x80011992,
+        "rsa_verify_ret_pc": 0x80012DC4,
+        "erase_status_pc": 0x8000FECE,
+        "sboot_reset_pc": 0x800195C8,
+        "boot_asw_jump_pc": 0x80019D4E,
+        "cboot_loop_pc": 0x80019B3A,
+    },
+    "9RKMI20S": {
+        "name": "9RKMI20S",
+        "auth_family": "MSV80",
+        "program_id": "7602216A",
+        "cboot_swid": "6577995265",
+        "swid_marker": "9RK",
+        "description": "MSV80.1 program 7602216A / 9RKMI20S (E60 / E70 / E83 / E89 Era-1 MSV80.1)",
+        "opa_default": str(daten_path("MSV801", "program_0pa", "7602216A.0pa")),
+        "cal_default": str(daten_path("MSV801", "cal_0da", "S7602629.0da")),
         "cboot_entry": 0x80017C4A,
         "patches": (
             (0x12C8A - 0x0C000, b"\x14\xff", b"\xda\x00"),  # 31 09 02: ld.bu d15,[a15] -> mov d15,#0
@@ -186,12 +232,23 @@ def crc32_mpeg2(buf: bytes | bytearray, seed: int = 0) -> int:
 
 
 def detect_profile_from_cboot(cboot: bytes | bytearray) -> dict:
-    """Identify the MSV80 CBOOT revision from its entry vector at offset 0."""
+    """Identify the TC1796 CBOOT revision from its entry vector and SWID header."""
     entry = struct.unpack_from("<I", cboot, 0)[0]
-    for prof in PROFILES.values():
-        if prof["cboot_entry"] == entry:
-            return prof
-    raise ValueError(f"Unsupported MSV80 CBOOT entry vector {entry:#010x}")
+    matches = [prof for prof in PROFILES.values() if prof["cboot_entry"] == entry]
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        swid_hdr = bytes(cboot[0x400:0x438])
+        cboot_swid = swid_hdr[:16].split(b"\x00")[0].decode("ascii", errors="ignore").rstrip("-")
+        for prof in matches:
+            if prof.get("cboot_swid") and prof["cboot_swid"] == cboot_swid:
+                return prof
+        for prof in matches:
+            marker = prof.get("swid_marker")
+            if marker and marker.encode("ascii") in swid_hdr:
+                return prof
+        return matches[0]
+    raise ValueError(f"Unsupported TC1796 CBOOT entry vector {entry:#010x}")
 
 
 def detect_profile_from_flash(flash: bytes | bytearray) -> dict:

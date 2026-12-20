@@ -1,6 +1,6 @@
 # Live Tuning, Peek/Poke & RAM-Stub Guide (`SID 0xBA`)
 
-`live_tune/` provides a minimal, dev-mode-preserving ASW modification for **MSV80 (`9QKML00S`, `9QKMI20S`), MSD80 (`4DCI8A0S`), and MSD81 (`4CCIJE0S`, `4CCIMC0S`)** that adds a custom KWP2000 diagnostic service (`SID 0xBA` → positive response `0xFA`) without altering any OEM diagnostic or OBD-II service.
+`live_tune/` provides a minimal, dev-mode-preserving ASW modification for **MSV80 (`9QKML00S`, `9QKMI20S`), MSV80.1 (`9RKML00S`, `9RKMI20S`), MSD80 (`4DCI8A0S`), and MSD81 (`4CCIJE0S`, `4CCIMC0S`)** that adds a custom KWP2000 diagnostic service (`SID 0xBA` → positive response `0xFA`) without altering any OEM diagnostic or OBD-II service.
 
 > **Disclaimer:** Provided **"AS IS"** with no warranty and **no guarantee of accuracy or engine safety**. Live memory writes (`POKE`/`CALL`) and overlay edits (`OVC_MAP`) can cause immediate engine stall, limp mode, or mechanical damage if applied incorrectly. Always validate in Unicorn first, respect Level-2 forbidden ranges, and monitor safety channels at your own risk.
 
@@ -31,8 +31,8 @@ Instead of rewriting flash or patching map-lookup functions, `SID 0xBA` programs
 ## 3. Hard Safety Guardrails
 
 1. **NEVER OVC-map or poke Level-2 runtime checksum calibration windows:**
-   - `9QKML00S`: `0x80042F20..0x80043944`
-   - `9QKMI20S`: `0x80042BE4..0x80043608`
+   - `9QKML00S` / `9RKML00S`: `0x80042F20..0x80043944`
+   - `9QKMI20S` / `9RKMI20S`: `0x80042BE4..0x80043608`
    - `4DCI8A0S`: `0x80043BE4..0x80044A74`
    - `4CCIJE0S`: `0x8004C9E8..0x8004D8E4`
    - `4CCIMC0S`: `0x8004BD7C..0x8004CC78`

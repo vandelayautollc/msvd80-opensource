@@ -49,13 +49,24 @@ STOCK_CBOOT_CRCS: dict[int, dict[str, Any]] = {
     0xB835E0D1: {"family": "MSV80", "entry": 0x80017C50, "cboot_swid": "6577995266", "opas": "7594941A"},
     0x38438C76: {"family": "MSV80", "entry": 0x80017C4A, "cboot_swid": "6577995268", "opas": "7602220A, 7605429A", "profile": "9QKMI20S"},
     0x4FFC8D31: {"family": "MSV80", "entry": 0x800121A8, "cboot_swid": "6577995274", "opas": "7629052A, 7639564A", "profile": "9QKML00S"},
+    # MSV80.1 (N51 / N52KP)
+    0xC0BA7597: {"family": "MSV80.1", "entry": 0x80017CFC, "cboot_swid": "6577995255", "opas": "7567609A, 7574546A"},
+    0xF7DAD4DF: {"family": "MSV80.1", "entry": 0x80017CFC, "cboot_swid": "6577995257", "opas": "7569989A"},
+    0xC96AB63A: {"family": "MSV80.1", "entry": 0x80017C10, "cboot_swid": "6577995261", "opas": "7581126A, 7587166A"},
+    0x97F0AF4B: {"family": "MSV80.1", "entry": 0x80017C10, "cboot_swid": "6577995263", "opas": "7594485A"},
+    0xD7DAF06B: {"family": "MSV80.1", "entry": 0x80017C4A, "cboot_swid": "6577995265", "opas": "7597425A, 7602216A", "profile": "9RKMI20S"},
+    0x4C219EC3: {"family": "MSV80.1", "entry": 0x80017B50, "cboot_swid": "6577995267", "opas": "7609658A, 7614362A"},
+    0xD70793B6: {"family": "MSV80.1", "entry": 0x80017B74, "cboot_swid": "6577995269", "opas": "7611282A, 7624052A"},
+    0x14DA0992: {"family": "MSV80.1", "entry": 0x800121A8, "cboot_swid": "6577995271", "opas": "7629046A, 7639647A", "profile": "9RKML00S"},
 }
 
-# All 6 of our dev-mode patched installed CBOOT CRC-32s.
+# All 8 of our dev-mode patched installed CBOOT CRC-32s.
 DEV_MODE_CBOOT_CRCS: dict[int, dict[str, Any]] = {
     0xDB9BF17C: {"profile": "9PP92L10", "family": "MSV70", "arch": "ppc", "entry": 0x00020658, "cboot_swid": "6577395253", "stock_crc": 0x3FC80C5F},
     0x3A7DE98B: {"profile": "9QKML00S", "family": "MSV80", "entry": 0x800121A8, "cboot_swid": "6577995274", "stock_crc": 0x4FFC8D31},
+    0x615B6D28: {"profile": "9RKML00S", "family": "MSV80.1", "entry": 0x800121A8, "cboot_swid": "6577995271", "stock_crc": 0x14DA0992},
     0xD3488DB4: {"profile": "9QKMI20S", "family": "MSV80", "entry": 0x80017C4A, "cboot_swid": "6577995268", "stock_crc": 0x38438C76},
+    0x3CD1F1A9: {"profile": "9RKMI20S", "family": "MSV80.1", "entry": 0x80017C4A, "cboot_swid": "6577995265", "stock_crc": 0xD7DAF06B},
     0x62FE0FE8: {"profile": "4DCI8A0S", "family": "MSD80", "entry": 0x80017B50, "cboot_swid": "6577975263", "stock_crc": 0x413A2B1F},
     0x476EE73B: {"profile": "4CCIJE0S", "family": "MSD81", "entry": 0x80010DCA, "cboot_swid": "6577475271", "stock_crc": 0x83D7888C},
     0xE2A18A89: {"profile": "4CCIMC0S", "family": "MSD81", "entry": 0x80010DEE, "cboot_swid": "6577475275", "stock_crc": 0x9D518829},

@@ -33,6 +33,12 @@ from build_tuning_pack import FLASH_BASE, UNCACHED_DELTA, decode_elem, eval_xdf_
 
 DEFAULT_PACK_ROOT = LIVE_DIR / "tuning_pack"
 
+# MSV80.1 (9RKM*) shares bit-for-bit identical ASW code & cal layout with MSV80 (9QKM*)
+PACK_ALIASES: dict[str, str] = {
+    "9RKMI20S": "9QKMI20S",
+    "9RKML00S": "9QKML00S",
+}
+
 
 # ---------------------------------------------------------------------------
 # Inverse XDF Equation Encoder (Linear + Reciprocal + Binary-Search Fallback)
@@ -104,7 +110,8 @@ def _solve_raw_float(phys_val: float, eq: str) -> float:
 class TuningPack:
     def __init__(self, profile: str = "9QKML00S", pack_dir: Path | None = None) -> None:
         self.profile = profile
-        self.pack_dir = pack_dir or (DEFAULT_PACK_ROOT / profile)
+        resolved = PACK_ALIASES.get(profile, profile)
+        self.pack_dir = pack_dir or (DEFAULT_PACK_ROOT / resolved)
         if not (self.pack_dir / "manifest.json").exists():
             raise FileNotFoundError(
                 f"Tuning pack not found at {self.pack_dir}. Run: python3 live_tune/build_tuning_pack.py --profile {profile}"
