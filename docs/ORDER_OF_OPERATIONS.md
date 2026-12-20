@@ -108,3 +108,4 @@ Your local `workspace/sboot/<family>_sboot_48k.bin` is then picked up automatica
   1. Keep our patched staged CBOOT in block 9 (`0x80040000..0x80053DFF`) so SBOOT does not overwrite dev-mode CBOOT!
   2. Recalculate ASW CRC-32 (`0x80080304`), verify your edits stay outside ASW Level-2 runtime checksum ranges (see [docs/ASW_RE_GUIDE.md](ASW_RE_GUIDE.md)).
   3. Validate end-to-end in Unicorn (`live_tune/validate_live_tune.py` or `emu/tc1796_emu.py`) before flashing.
+- **Optional — Export to BMW WinKFP (`.0pa` / `.0da`):** If you prefer flashing via WinKFP (e.g., on Windows), convert validated binaries with `tools/export_winkfp.py` (`cal`, `dev-mode`, `live-tune`, `program`, and `verify`). Note that MSV70 Stage 1a dev-mode enable still requires `dev_mode_enable/flash_dev_mode.py`, while MSV70 custom `.0da` calibrations export cleanly to WinKFP.

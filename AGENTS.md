@@ -89,6 +89,7 @@ Follow this exact sequence for any new target DME:
 6. **Develop, Emulate, and Verify Any ASW or Calibration Modification:**
    - For calibration changes: fix checksums with `python3 xdf/dme_crc.py fix <cal.bin>` and verify with `python3 xdf/dme_crc.py verify <cal.bin>`.
    - For ASW changes: assemble 2 MB flash via `emu/assemble_flash.py`, verify CRCs, validate in `emu/tc1796_emu.py` (boot into OSEK loop + test KWP2000/CAN frames) or `live_tune/validate_live_tune.py`, and only then flash.
+   - **Optional WinKFP export:** To flash any validated calibration (`.0da`, all 5 DMEs), dev-mode Stage 1a (`.0pa`, TC1796), live-tune Stage 1b (`.0pa`, TC1796), or custom ASW (`.0pa`, TC1796) using BMW WinKFP instead of `flash_dev_mode.py`, export with `python3 tools/export_winkfp.py` (`cal` / `dev-mode` / `live-tune` / `program` / `verify`) — it writes valid BMW `$REFERENZ`, CRC-16/ARC `$CHECKSUMME`, and `rt=0x10` block framing.
    - For live tuning (`SID 0xBA`): query `live_tune/tuning_query.py` (`search`, `table`, `locate-cell`, `plan-ovc`, `validate-edit`) before every `live_tune/msv80_live.py` command.
 
 ---
