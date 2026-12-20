@@ -87,11 +87,12 @@ python3 dev_mode_enable/flash_dev_mode.py --kdcan /dev/ttyUSB0 [--in-car] --live
 
 Verify post-flash with `--inspect` (should report `dev_mode_ours`) and, if `--live-tune` was installed, `python3 live_tune/msv80_live.py --port /dev/ttyUSB0 ping`.
 
-### Step 6 — Dump SBOOT for Full Cold-Boot Emulation (Recommended)
+### Step 6 — Dump SBOOT for Full Cold-Boot Emulation (Optional)
+You do **not** need SBOOT for CBOOT/ASW emulation (`--boot cboot` / `--boot asw`). Once `--live-tune` (`SID 0xBA`) is installed on MSV80/MSD80/MSD81 (or immediately via `SID 0x23` on MSV70), you can optionally dump your target DME's full SBOOT so Unicorn can also emulate hardware reset from `0x80000000`:
 ```bash
 python3 tools/dump_sboot.py --kdcan /dev/ttyUSB0
 ```
-Your local `workspace/sboot/<family>_sboot_48k.bin` is now picked up automatically by `emu/assemble_flash.py` and `emu/tc1796_emu.py --boot sboot`.
+Your local `workspace/sboot/<family>_sboot_48k.bin` is then picked up automatically by `emu/assemble_flash.py` and `emu/tc1796_emu.py --boot sboot`.
 
 ### Step 7 — Emulate & Flash Calibration or Custom ASW Changes
 - **Calibration edits only (fast Stage 2 flash, ~15–30 s):**
@@ -101,7 +102,7 @@ Your local `workspace/sboot/<family>_sboot_48k.bin` is now picked up automatical
      python3 xdf/dme_crc.py fix workspace/build/my_cal.bin
      python3 xdf/dme_crc.py verify workspace/build/my_cal.bin
      ```
-  3. Assemble a 2 MB image and test-boot it in Unicorn (`emu/tc1796_emu.py ... --boot sboot --max-insns 5000000`).
+  3. Assemble a 2 MB image and test-boot it in Unicorn (`emu/tc1796_emu.py ... --boot asw --max-insns 5000000`, or `--boot sboot` if you dumped SBOOT in Step 6).
   4. Flash Stage 2 (`--cal workspace/build/my_cal.bin --reset`).
 - **ASW code modifications:**
   1. Keep our patched staged CBOOT in block 9 (`0x80040000..0x80053DFF`) so SBOOT does not overwrite dev-mode CBOOT!

@@ -78,19 +78,19 @@ workspace/
 
 ---
 
-## 4. Dump Your Target DME's SBOOT (Optional, for Full Reset Emulation)
+## 4. Target DME SBOOT Dump (Optional — Only After `--live-tune` on TC1796)
 
-Factory SBOOT is not distributed in SP-Daten.
-- You can emulate CBOOT (`--boot cboot`) and ASW (`--boot asw`) **immediately** without SBOOT.
-- To enable full hardware-reset cold-boot emulation (`0x80000000`: SBOOT → CBOOT → ASW), dump your own DME's SBOOT into `workspace/sboot/`:
+Factory SBOOT is not distributed in SP-Daten, and **you do NOT need SBOOT to emulate or validate flashes**:
+- `dev_mode_enable/validate_emulator.py`, `dev_mode_enable/validate_msv70_emulator.py`, `live_tune/validate_live_tune.py`, and `emu/tc1796_emu.py` (`--boot cboot` / `--boot asw`) all run **out of the box without any SBOOT dump**.
+- Dumping your own DME's SBOOT is **optional** — it only adds full hardware-reset cold-boot emulation (`0x80000000`: SBOOT → CBOOT → ASW) via `--boot sboot`:
 
 ```bash
 python3 tools/dump_sboot.py --kdcan /dev/ttyUSB0
 # or: python3 tools/dump_sboot.py --can-channel can0
 ```
 
-- On **MSV70**, `SID 0x23` dumps the full 128 KB SBOOT (`0x000000..0x01FFFF`) immediately on stock CBOOT.
-- On **MSV80 / MSD80 / MSD81**, stock CBOOT `SID 0x23` blocks reads of `0x80000844..0x80001923` (OTP/ISN area). After installing dev-mode CBOOT + `--live-tune` (`SID 0xBA`), re-running `tools/dump_sboot.py` automatically uses `BA 01 PEEK` to dump the complete 48 KB SBOOT (`0x80000000..0x8000BFFF`).
+- **MSV70:** Unauthenticated `SID 0x23` dumps the full 128 KB SBOOT (`0x000000..0x01FFFF`) immediately on a stock DME.
+- **MSV80 / MSD80 / MSD81:** On a stock DME, `SID 0x23` blocks the OTP/ISN window (`0x80000844..0x80001923`), and stock MSD81 ASW read-locks `SID 0x23` across most of PFLASH. Skip this step during initial setup; once dev-mode + `--live-tune` (`SID 0xBA`) is installed (see [ORDER_OF_OPERATIONS.md](ORDER_OF_OPERATIONS.md)), re-running `tools/dump_sboot.py` automatically uses `BA 01 PEEK` to dump all 48 KB (`0x80000000..0x8000BFFF`) into `workspace/sboot/`.
 - **Never commit or share your SBOOT dump** — it contains your DME's VIN, serial number, OTP bytes, and EWS/CAS immobilizer ISN.
 
 ---

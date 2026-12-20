@@ -13,9 +13,16 @@ Supported dump modes:
          dumps the COMPLETE 48 KB TC1796 SBOOT (`0x80000000..0x8000BFFF`) via `BA 01 PEEK`.
        - Otherwise falls back to unauthenticated `SID 0x23` (`ReadMemoryByAddress`):
            * MSV70 (MPC563): dumps full 128 KB SBOOT (`0x000000..0x01FFFF`).
-           * MSV80 / MSD80 / MSD81 (TC1796): dumps the SID 0x23-accessible regions
-             (`0x80000000..0x80000843` and `0x80001924..0x8000BFFF`, leaving the
-             CBOOT-protected OTP/ISN gap `0x80000844..0x80001923` zero-filled).
+           * MSV80 / MSD80 / MSD81 (TC1796): dumps every `SID 0x23`-readable block
+             and gracefully skips/zero-fills firmware-blocked OTP/ISN windows
+             (`0x80000844..0x80001923` on stock CBOOT).
+             Note: stock MSD81 ASW read-locks `SID 0x23` across most of PFLASH —
+             on MSD81, install dev-mode + `--live-tune` first, then re-run this script
+             so it dumps all 48 KB via `SID 0xBA`.
+
+NOTE: SBOOT is completely OPTIONAL for Unicorn emulation! `validate_emulator.py`,
+`validate_live_tune.py`, and `tc1796_emu.py --boot cboot / --boot asw` all work
+without an SBOOT dump.
 
 SECURITY / PRIVACY WARNING:
   Your SBOOT dump contains your DME's VIN, serial number, OTP bytes, and
@@ -44,11 +51,6 @@ from workspace_paths import sboot_dir  # noqa: E402
 
 TC1796_SBOOT_BASE = 0x80000000
 TC1796_SBOOT_SIZE = 0xC000  # 48 KB
-# Stock CBOOT SID 0x23 refuses reads inside the OTP/ISN/secret window 0x80000844..0x80001923
-TC1796_SID23_RANGES = (
-    (0x80000000, 0x80000844),
-    (0x80001924, 0x8000C000),
-)
 MSV70_SBOOT_SIZE = 0x20000  # 128 KB
 
 
@@ -81,21 +83,93 @@ def dump_tc1796_via_ba(client) -> bytes:
     return bytes(out)
 
 
-def dump_tc1796_via_sid23(client) -> bytes:
-    """Read SID 0x23-accessible SBOOT regions (gap 0x80000844..0x80001923 left zeroed)."""
+def _try_read_pflash(client, addr: int, length: int) -> tuple[bytes | None, int | None]:
+    """Read PFLASH via SID 0x23, returning (bytes, None) or (None, nrc) on KWP negative response."""
+    rel = addr - TC1796_SBOOT_BASE
+    req = bytes([0x23, (rel >> 16) & 0xFF, (rel >> 8) & 0xFF, rel & 0xFF, 0x02, length])
+    resp = client.request(req, timeout=5.0)
+    if resp and resp[0] == 0x63 and len(resp) == 1 + length:
+        return bytes(resp[1:]), None
+    if resp and resp[0] == 0x7F and len(resp) >= 3 and resp[1] == 0x23:
+        return None, resp[2]
+    raise RuntimeError(
+        f"Unexpected SID 0x23 response at {addr:#010x} ({length} B): "
+        f"{resp.hex(' ') if resp else None}"
+    )
+
+
+def _merge_ranges(ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    if not ranges:
+        return []
+    merged = [ranges[0]]
+    for s, e in ranges[1:]:
+        ps, pe = merged[-1]
+        if s == pe:
+            merged[-1] = (ps, e)
+        else:
+            merged.append((s, e))
+    return merged
+
+
+def dump_tc1796_via_sid23(client) -> tuple[bytes, int, list[tuple[int, int]]]:
+    """Read all SID 0x23-accessible SBOOT blocks, skipping firmware-blocked windows cleanly.
+
+    Returns (sboot_48k, readable_bytes, blocked_ranges).
+    """
+    # Fast probe: stock MSD81 ASW read-locks SID 0x23 across almost all of PFLASH.
+    probe, nrc = _try_read_pflash(client, 0x80002000, 16)
+    if probe is None:
+        raise RuntimeError(
+            f"Stock ASW read-locked SID 0x23 at 0x80002000 (NRC 0x{nrc:02X}).\n"
+            "This is normal on stock MSD81 running ASW. You do NOT need SBOOT to emulate\n"
+            "(`validate_emulator.py` and `tc1796_emu.py --boot cboot/--boot asw` work without it).\n"
+            "After installing dev-mode + `--live-tune` (SID 0xBA), re-run `tools/dump_sboot.py`\n"
+            "to dump all 48 KB via SID 0xBA."
+        )
+
     out = bytearray(TC1796_SBOOT_SIZE)
-    chunk = 240
+    blocked: list[tuple[int, int]] = []
+    readable = 0
     t0 = time.monotonic()
-    for start, end in TC1796_SID23_RANGES:
-        cur = start
+
+    def _read_span(addr: int, length: int, min_step: int) -> None:
+        nonlocal readable
+        data, err_nrc = _try_read_pflash(client, addr, length)
+        if data is not None:
+            off = addr - TC1796_SBOOT_BASE
+            out[off : off + length] = data
+            readable += length
+            return
+        if err_nrc not in (0x31, 0x33, 0x52, 0x22):
+            raise RuntimeError(f"SID 0x23 error at {addr:#010x} ({length} B): NRC 0x{err_nrc:02X}")
+        if length <= min_step:
+            blocked.append((addr, addr + length))
+            return
+        # Subdivide down toward min_step to isolate the exact protected OTP/ISN boundary
+        step = 16 if length > 16 else min_step
+        cur = addr
+        end = addr + length
         while cur < end:
-            n = min(chunk, end - cur)
-            data = read_pflash(client, cur, n)
-            off = cur - TC1796_SBOOT_BASE
-            out[off : off + n] = data
-            cur += n
-        print(f"  [SID 0x23] Read {start:#010x}..{end - 1:#010x} ({end - start} B) in {time.monotonic() - t0:.1f}s", flush=True)
-    return bytes(out)
+            sub_n = min(step, end - cur)
+            _read_span(cur, sub_n, min_step)
+            cur += sub_n
+
+    chunk = 128
+    for off in range(0, TC1796_SBOOT_SIZE, chunk):
+        addr = TC1796_SBOOT_BASE + off
+        n = min(chunk, TC1796_SBOOT_SIZE - off)
+        # Use 4-byte granularity near known OTP/ISN boundaries (0x80000800..0x80001B00)
+        min_step = 4 if (0x0800 <= off < 0x1B00) else 16
+        _read_span(addr, n, min_step)
+        if off % 0x2000 == 0 or off + n == TC1796_SBOOT_SIZE:
+            pct = 100.0 * (off + n) / TC1796_SBOOT_SIZE
+            print(
+                f"  [SID 0x23] {off + n:5d}/{TC1796_SBOOT_SIZE} B ({pct:5.1f}%) "
+                f"readable={readable} B  {time.monotonic() - t0:.1f}s",
+                flush=True,
+            )
+
+    return bytes(out), readable, _merge_ranges(blocked)
 
 
 def dump_msv70_via_sid23(client) -> bytes:
@@ -130,12 +204,13 @@ def main() -> int:
     try:
         print("[1/3] Inspecting target DME (read-only)...")
         info = inspect_cboot(client)
-        fam = (info.get("family") or "msv80").lower()
+        fam = ((info.get("match") or {}).get("family") or info.get("family") or "msv80").lower()
         arch = info.get("arch", "tricore")
-        print(f"  Detected: family={fam.upper()} arch={arch} cboot_state={info.get('state')}")
+        print(f"  Detected: family={fam.upper()} arch={arch} cboot_status={info.get('status')}")
 
         out_dir = sboot_dir()
         out_dir.mkdir(parents=True, exist_ok=True)
+        blocked_ranges: list[tuple[int, int]] = []
 
         if arch == "ppc" or fam == "msv70":
             print("[2/3] Dumping 128 KB MSV70 SBOOT (0x000000..0x01FFFF) via SID 0x23...")
@@ -153,19 +228,20 @@ def main() -> int:
                 partial = False
             else:
                 print("[2/3] SID 0xBA not active — dumping SID 0x23-accessible SBOOT regions (partial)...")
-                data = dump_tc1796_via_sid23(client)
+                data, readable, blocked_ranges = dump_tc1796_via_sid23(client)
                 out_path = args.out or (out_dir / f"{fam}_sboot_48k_partial_sid23.bin")
-                partial = True
+                partial = bool(blocked_ranges)
 
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_bytes(data)
         print(f"[3/3] Wrote {len(data)} bytes -> {out_path}")
         if partial:
+            blk_str = ", ".join(f"{s:#010x}..{e - 1:#010x}" for s, e in blocked_ranges)
             print(
-                "\n[NOTE] Because stock CBOOT blocks SID 0x23 reads of 0x80000844..0x80001923,\n"
-                "       this partial dump cannot cold-boot from 0x80000000 yet (use --boot cboot / --boot asw).\n"
-                "       After installing dev-mode + --live-tune (SID 0xBA), re-run this script to dump\n"
-                "       the complete 48 KB SBOOT for full reset-vector (--boot sboot) emulation."
+                f"\n[NOTE] Firmware blocked SID 0x23 inside {blk_str} (zero-filled in this partial dump).\n"
+                "       You do NOT need SBOOT to emulate (`validate_emulator.py` and `tc1796_emu.py --boot cboot/--boot asw`\n"
+                "       work without SBOOT). After installing dev-mode + `--live-tune` (SID 0xBA), re-run this script\n"
+                "       to capture the complete 48 KB SBOOT (including OTP/ISN) for `--boot sboot` emulation."
             )
         print(
             "\n[PRIVACY WARNING] Your SBOOT dump contains your DME's VIN, serial number, OTP bytes,\n"
