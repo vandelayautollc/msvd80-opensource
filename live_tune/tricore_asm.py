@@ -2,8 +2,8 @@
 """Minimal Capstone-verified Infineon TriCore 1.3 (TC1796) Assembler.
 
 Encodes the exact subset of 16-bit and 32-bit TriCore 1.3 instructions needed
-for MSV80 ASW patches and PSPR RAM stubs, with label resolution and automatic
-per-instruction disassembly verification via Capstone.
+for MSV80 / MSV80.1 / MSD80 / MSD81 ASW patches and PSPR RAM stubs, with label
+resolution and automatic per-instruction disassembly verification via Capstone.
 """
 from __future__ import annotations
 
@@ -104,6 +104,18 @@ def _brc(op1: int, op2: int, s1: int, const4: int, disp15_bytes: int, signed_con
     return struct.pack("<I", w)
 
 
+def _brn(op1: int, op2: int, s1: int, bit_n: int, disp15_bytes: int) -> bytes:
+    """BRN 32-bit bit-test conditional branch format (JZ.T / JNZ.T s1, #n, disp15)."""
+    if not (0 <= bit_n <= 31):
+        raise ValueError(f"bit index out of range 0..31: {bit_n}")
+    if disp15_bytes & 1:
+        raise ValueError(f"branch displacement must be even: {disp15_bytes}")
+    disp15 = _s(disp15_bytes >> 1, 15)
+    op1_full = (op1 & 0x7F) | ((bit_n >> 4) << 7)
+    w = ((op2 & 1) << 31) | (disp15 << 16) | ((bit_n & 0xF) << 12) | (_check_reg(s1) << 8) | op1_full
+    return struct.pack("<I", w)
+
+
 def _brr(op1: int, op2: int, s1: int, s2: int, disp15_bytes: int) -> bytes:
     """BRR 32-bit register-compare branch format."""
     if disp15_bytes & 1:
@@ -153,6 +165,16 @@ class TriCoreAsm:
     def isync(self) -> None:
         self._fixed(struct.pack("<I", 0x04C0000D))
 
+    def disable(self) -> None:
+        self._fixed(struct.pack("<I", 0x0340000D))
+
+    def enable(self) -> None:
+        self._fixed(struct.pack("<I", 0x0300000D))
+
+    def mfcr(self, dc: int, cr_off16: int) -> None:
+        """MFCR dc, #const16 (RLC op1=0x4D, unsigned 16-bit CSFR offset e.g. 0xFE2C for ICR)."""
+        self._fixed(_rlc(0x4D, dc, 0, cr_off16, signed=False))
+
     def calli(self, a: int) -> None:
         self._fixed(struct.pack("<I", (_check_reg(a) << 8) | 0x2D))
 
@@ -162,7 +184,7 @@ class TriCoreAsm:
     def j(self, target: str) -> None:
         self._emit(4, lambda pc, lbl: _b(0x1D, lbl[target] - pc))
 
-    # --- Conditional branches (32-bit BRC / BRR) ---
+    # --- Conditional branches (32-bit BRC / BRR / BRN) ---
     def jeq_i(self, d: int, const4: int, target: str) -> None:
         self._emit(4, lambda pc, lbl: _brc(0xDF, 0, d, const4, lbl[target] - pc, signed_const=True))
 
@@ -186,6 +208,14 @@ class TriCoreAsm:
 
     def jge_u(self, d1: int, d2: int, target: str) -> None:
         self._emit(4, lambda pc, lbl: _brr(0x7F, 1, d1, d2, lbl[target] - pc))
+
+    def jz_t(self, d: int, bit_n: int, target: str) -> None:
+        """JZ.T d, #bit_n, target (BRN op1=0x6F, op2=0)."""
+        self._emit(4, lambda pc, lbl: _brn(0x6F, 0, d, bit_n, lbl[target] - pc))
+
+    def jnz_t(self, d: int, bit_n: int, target: str) -> None:
+        """JNZ.T d, #bit_n, target (BRN op1=0x6F, op2=1)."""
+        self._emit(4, lambda pc, lbl: _brn(0x6F, 1, d, bit_n, lbl[target] - pc))
 
     # --- Moves & constants ---
     def mov_i(self, dc: int, imm16: int) -> None:
@@ -399,12 +429,16 @@ def disasm_listing(code: bytes, base_addr: int, labels: dict[str, int] | None = 
 
 
 if __name__ == "__main__":
-    # Quick opcode self-test against Capstone
     a = TriCoreAsm(0x801C1200)
     a.label("start")
     a.nop()
     a.dsync()
     a.isync()
+    a.mfcr(1, 0xFE2C)
+    a.disable()
+    a.jz_t(1, 8, "start")
+    a.jnz_t(1, 8, "start")
+    a.enable()
     a.load_addr(14, 0xC03FC300)
     a.load_u32(4, 0xDEADBEEF)
     a.ld_bu(9, 12, 0)

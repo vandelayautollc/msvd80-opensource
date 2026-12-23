@@ -587,16 +587,17 @@ class MSV80Emulator:
 
     def _detect_cboot_desc_ptr(self) -> int:
         """Auto-detect CBOOT flash block descriptor table pointer stored to 0xC03FC100 by CBOOT."""
-        # Scan CBOOT (0x0C000..0x20000) for the exact store into 0xC03FC100 (or known table layouts):
-        # In 9QKML00S (7639564A) it is 0x800186E0; in 9QKMI20S (7602220A) it is 0x80018774.
-        # Look for the CBOOT flash-table entry pattern: 0x80000000 followed by block size/end in 0x80018000..0x80019000.
-        if b"9QKML0" in self.flash[0x80000:0x81000]:
+        # Universal signature across MSV80, MSV80.1, MSD80, and MSD81 CBOOTs:
+        #   +0x00: ptr to first block descriptor (0x8001xxxx)
+        #   +0x04: 0x001E0004
+        #   +0x08: 0x03800000
+        #   +0x0C: 0x00000000
+        for off in range(0x16000, 0x1A000, 4):
+            w0, w1, w2, w3 = struct.unpack_from("<4I", self.flash, off)
+            if 0x8000C000 <= w0 < 0x80020000 and (w1, w2, w3) == (0x001E0004, 0x03800000, 0x00000000):
+                return PFLASH_CACHED + off
+        if b"9QKML0" in self.flash[0x80000:0x81000] or b"9RKML0" in self.flash[0x80000:0x81000]:
             return 0x800186E0
-        for cand in (0x80018774, 0x800186E0):
-            off = cand - 0x80000000
-            w0, w1 = struct.unpack_from("<II", self.flash, off)
-            if w0 != 0 and w0 != 0xFFFFFFFF and (0x80000000 <= w1 < 0x80200000 or 0xA0000000 <= w1 < 0xA0200000):
-                return cand
         return 0x80018774
 
     def trigger_irq(self, srpn: int, pc: int) -> int:

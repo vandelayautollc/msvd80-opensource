@@ -81,9 +81,10 @@ See [live_tune/build_live_tune_asw.py](../live_tune/build_live_tune_asw.py) and 
    - **MSV80 (`9QKMI20S`, `9QKML00S`):** KWP2000 descriptor & table are read directly from PFLASH ROM.
    - **MSD80 (`4DCI8A0S`) & MSD81 (`4CCIJE0S`, `4CCIMC0S`):** Startup copytable copies the KWP2000 descriptor and service table from PFLASH ROM into DMU SRAM (`0xC000xxxx`) at boot — patch the ROM copytable source entry so the relocated table pointer is installed automatically on every boot.
 3. **Free RAM pools (verified via linker copytable & BSS bounds):**
-   - MSV80 (`9QKMI20S`/`9QKML00S`): DMU SRAM `0xC000C000..0xC000DFFF` (16 × 512 B OVC) + `0xC000E000..0xC000FFFF` (8 KB scratch) + PSPR `0xD4002000..0xD400BFFF` (40 KB executable).
-   - MSD80/MSD81 (`4DCI8A0S`/`4CCIJE0S`/`4CCIMC0S`): DMU SRAM `0xC000F000..0xC000FFFF` (8 × 512 B OVC).
-4. **Always preserve patched staged CBOOT in Block 9** whenever flashing a modified ASW (Stage 1), recalculate ASW CRC-32 (`0x80080304`), and validate in Unicorn (`live_tune/validate_live_tune.py` / `emu/tc1796_emu.py`) before touching hardware.
+   - MSV80 / MSV80.1 (`9QKMI20S`/`9RKMI20S`/`9QKML00S`/`9RKML00S`): DMU SRAM `0xC000C000..0xC000DFFF` (16 × 512 B OVC) + `0xC000E000..0xC000FFFF` (8 KB scratch) + PSPR `0xD4002000..0xD400BFFF` (40 KB executable; `0xD4000000..0xD4001FFF` holds live `BIV`/`BTV`/ISRs).
+   - MSD80 / MSD81 (`4DCI8A0S`/`4CCIJE0S`/`4CCIMC0S`): DMU SRAM `0xC000EE00..0xC000EFFF` (512 B scratch) + `0xC000F000..0xC000FFFF` (8 × 512 B OVC) + PSPR `0xD4002000..0xD400BFFF` (40 KB executable).
+4. **Continuous Cyclic `CAL_0` Background CRC-32 (`*(u32*)0x8000C10C`):** ASW re-runs CBOOT's background CRC-32 over `0x0F` (`SBOOT | CBOOT | ASW | CAL_0`, hashing `0xA0040300..0xA007E2FF`) every ~10 s. Any ASW patch that enables runtime `DMU_OTAR` calibration overlays on production SBOOTs (`*(u8*)0x80001DB0 != 0`) must exempt `CAL_0` (`0x08`) while `DMU_RABRx.OVEN == 1` (and re-queue `CAL_0` via `cmd 5/6` on unmap), as `build_live_tune_asw.py` v1.2 does.
+5. **Always preserve patched staged CBOOT in Block 9** whenever flashing a modified ASW (Stage 1), recalculate ASW CRC-32 (`0x80080304`), and validate in Unicorn (`live_tune/validate_live_tune.py` / `emu/tc1796_emu.py`) before touching hardware.
 
 ---
 

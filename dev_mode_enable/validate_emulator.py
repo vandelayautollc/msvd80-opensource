@@ -319,8 +319,7 @@ def main() -> None:
     # Inject real SBOOT if provided or if a local dump exists in workspace/sboot/
     sboot_path = args.sboot
     if sboot_path is None:
-        fam_hint = "MSD81" if prof["name"] in ("4CCIJE0S", "4CCIMC0S") else prof["auth_family"]
-        cand = find_sboot(fam_hint)
+        cand = find_sboot(prof["name"])
         if cand is not None:
             sboot_path = str(cand)
     use_sboot = False

@@ -1069,11 +1069,11 @@ def main() -> None:
                         if args.live_tune:
                             ping = client.request(bytes.fromhex("BA 00"), timeout=5.0)
                             print("Live-tune BA 00 PING ->", ping.hex(" ") if ping else None, flush=True)
-                            if ping != bytes.fromhex("FA 00 4D 53 56 38 01 00"):
+                            if not ping or len(ping) != 8 or ping[:7] != bytes.fromhex("FA 00 4D 53 56 38 01"):
                                 raise RuntimeError(
                                     f"Live-tune SID 0xBA PING check failed: got {ping.hex(' ') if ping else None}"
                                 )
-                            print("Live-tune SID 0xBA verified (MSV8 v1.0)!", flush=True)
+                            print(f"Live-tune SID 0xBA verified (MSV8 v{ping[6]}.{ping[7]})!", flush=True)
         finally:
             client.close()
         return

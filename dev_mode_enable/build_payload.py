@@ -369,11 +369,24 @@ def assemble_stock_flash(
 ) -> bytes:
     """Assemble a clean 2 MB stock TC1796 flash image from .0pa (+ optional .0da/cal + SBOOT header donor)."""
     buf = bytearray(FLASH_SIZE)
-    real_sboot = find_sboot("MSV80")
+    opa = parse_ihex(opa_path)
+    orig_staged = contiguous_bytes(opa, CBOOT_STAGED_BASE, CBOOT_LEN)
+
+    sboot_swid: bytes | None = None
+    opa_fam = "MSV80"
+    if orig_staged[0x410:0x414] == b"NB0e":
+        cand_swid = orig_staged[0x410:0x41C] + orig_staged[0x400:0x410]
+        if len(cand_swid) == 28:
+            sboot_swid = cand_swid
+            opa_fam = cand_swid[6:9].decode("ascii", errors="ignore") or "MSV80"
+
+    loaded_real_sboot = False
+    real_sboot = find_sboot(opa_fam)
     if sboot_donor is None and real_sboot is not None and real_sboot.exists():
         sb = real_sboot.read_bytes()
         if len(sb) == 0xC000:
             buf[0x00000:0x0C000] = sb
+            loaded_real_sboot = True
     elif sboot_donor is not None:
         donor = Path(sboot_donor)
         if donor.exists():
@@ -381,15 +394,10 @@ def assemble_stock_flash(
             # Copy SBOOT metadata/SWID header (0x00000..0x007FF, contains NB0e/9QK00 SWID @ 0x400).
             buf[0x00000:0x00800] = d_bytes[0x00000:0x00800]
 
-    opa = parse_ihex(opa_path)
-    orig_staged = contiguous_bytes(opa, CBOOT_STAGED_BASE, CBOOT_LEN)
-    # Match SBOOT's 28-byte family/HW SWID at 0x80000400 ("NB0e\0\0<FAM>00-<HWID>------")
-    # to the .0pa's staged CBOOT family (e.g. 9QK00 MSV80, 4DC00 MSD80, 4CC00 MSD81)
-    # so CBOOT's hardware-compatibility gate passes when emulating MSD80/MSD81 images.
-    if orig_staged[0x410:0x414] == b"NB0e":
-        sboot_swid = orig_staged[0x410:0x41C] + orig_staged[0x400:0x410]
-        if len(sboot_swid) == 28:
-            buf[0x00400:0x0041C] = sboot_swid
+    # When no matching-family 48 KB SBOOT dump is loaded, populate SBOOT's 28-byte family/HW SWID
+    # at 0x80000400 ("NB0e\0\0<FAM>00-<HWID>------") so CBOOT's hardware-compatibility gate passes.
+    if not loaded_real_sboot and sboot_swid is not None:
+        buf[0x00400:0x0041C] = sboot_swid
     # Install original CBOOT at 0x8000C000 + valid CBOOT meta magic at 0x8001FE00.
     buf[0x0C000 : 0x0C000 + CBOOT_LEN] = orig_staged
     struct.pack_into("<I", buf, 0x1FE00, CBOOT_META_MAGIC)

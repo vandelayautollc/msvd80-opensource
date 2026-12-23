@@ -43,16 +43,30 @@ def daten_path(*parts: str) -> Path:
     return daten_dir().joinpath(*parts)
 
 
+def sboot_family_for_profile(profile_name: str, fallback: str = "msv80") -> str:
+    """Map a profile or SWID prefix (9QK/9RK/4DC/4CC/9PP) to its exact hardware SBOOT family."""
+    p = profile_name.upper()
+    if p.startswith("9QK"):
+        return "msv80"
+    if p.startswith("9RK"):
+        return "msv801"
+    if p.startswith("4DC"):
+        return "msd80"
+    if p.startswith("4CC"):
+        return "msd81"
+    if p.startswith("9PP"):
+        return "msv70"
+    return fallback.lower()
+
+
 def find_sboot(family: str) -> Path | None:
     """Return the user's local 48 KB SBOOT dump for a TC1796 DME family if present."""
-    fam = family.lower()
+    fam = sboot_family_for_profile(family, family)
     sd = sboot_dir()
     candidates = [
         sd / f"{fam}_sboot_48k.bin",
         sd / f"sboot_{fam}_80000000_8000bfff.bin",
     ]
-    if fam in ("msv80", "msv801"):
-        candidates.append(sd / "msv80_sboot_48k.bin")
     for cand in candidates:
         if cand.exists():
             return cand
