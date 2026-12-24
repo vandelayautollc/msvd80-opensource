@@ -48,11 +48,11 @@ Pedal (`PV_AV`)
   → Driver Torque Request → min(Torque Limiters, `KL_LAMX` (`0x8005D9C6`, 1×18, %), `KL_LAMX_FV` (`0x8005DA5E`, 1×18, %), Rev/Vmax Limiters)
   → Target Relative Air Charge (Rf)
   → Breathing Actuators:
-      • Valvetronic Lift: `KF_VHUBMS` (`0x8005E552`, 6×6, kg), `KF_FLAEAN` (`0x8005C87E`, 16×16, mm*KW°) → `ANG_EXC_VVL`
+      • Valvetronic Lift: `KF_VHUBMS` (`0x8005E552`, 6×6, kg), `KF_FLAEAN` (`0x8005C87E`, 16×16, mm*°CRK) → `ANG_EXC_VVL`
       • VANOS Intake/Exhaust: `KF_ESVNS` (`0x8005CC52`, 6×6, -), `KF_ASVNS` (`0x8005CBEE`, 6×6, -), `ip_cam_op_in_vvl` (`0x80043C78`, 1×6, °CRK)
         → `CAM_SP_IVVT_IN` / `PSN_CAM_IN_1`, `CAM_SP_IVVT_EX` / `PSN_CAM_EX_1`
       • DISA 3-Stage Manifold: `KF_DISA` (`0x80057EB2`, 8×6, -), `K_NKW_DISA1` (`0x80061B42`, stock=3270.0 rpm), `K_NKW_DISA2` (`0x80061B44`, stock=4470.0 rpm),
-        `S_EISYEV_DISAISTON` (`0x80061B6F`, stock=1.0 0/1), `RFVISTNN_WEIGHTS` (`0x8006125C`, 6×40, f32), `PIRGNN_WEIGHTS` (`0x80061640`, 6×40, f32)
+        `S_EISYEV_DISAISTON` (`0x80061B6F`, stock=1.0 -), `RFVISTNN_WEIGHTS` (`0x8006125C`, 6×40, -), `PIRGNN_WEIGHTS` (`0x80061640`, 6×40, -)
         → `VIMPWM_1`, `VIMPWM_2`, `VIM_AV`
   → Modeled Air Mass (`MAF_KGH_MES`, `LOAD_CLC`, `maf`)
 ```
@@ -85,9 +85,9 @@ Torque-Efficiency Reference (DO NOT confuse with base spark!):
 ```
 
 ### D. Limiters, Cooling & Oil
-- **Rev Limiters:** `id_n_max_mt` (`0x80049B44`, 1×9, rpm), `id_n_max_at` (`0x80049ACC`, 1×9, rpm), `id_n_max_h_mt` (`0x80049B30`, 1×9, rpm), `id_n_max_h_amt` (`0x80049AF4`, 1×9, rpm), `ip_n_max_1__tco` (`0x800411D0`, 1×4, rpm), `ip_n_max_2__tco` (`0x800411D8`, 1×4, rpm).
+- **Rev Limiters:** `id_n_max_mt` (`0x80049B44`, 1×9, rpm), `id_n_max_at` (`0x80049ACC`, 1×9, rpm), `id_n_max_h_mt` (`0x80049B30`, 1×9, rpm), `id_n_max_h_at` (`0x80049B08`, 1×9, rpm), `id_n_max_h_at_man` (`0x80049B1C`, 1×9, rpm), `id_n_max_h_amt` (`0x80049AF4`, 1×9, rpm), `ip_n_max_1__tco` (`0x800411D0`, 1×4, rpm), `ip_n_max_2__tco` (`0x800411D8`, 1×4, rpm).
 - **Speed Limiters (Vmax):** `c_vs_max_0_dft` (`0x80042306`, stock=206.0 km/h), `c_vs_max_1` (`0x80042307`, stock=235.0 km/h), `c_vs_max_2` (`0x80042308`, stock=250.0 km/h), `c_vs_max_3` (`0x80042309`, stock=243.0 km/h), `c_vs_max_hys` (`0x80042313`, stock=4.0 km/h).
-- **Power Class / CAS Check:** `c_state_pow_clas_veh` (`0x80042191`, stock=2.0 class) (mismatch triggers DTC `2FA4` unless `lc_veh_pow_var_err_dis` (`0x80042402`, stock=0.0 0/1)=1).
+- **Power Class / CAS Check:** `c_state_pow_clas_veh` (`0x80042191`, stock=2.0 -) (mismatch triggers DTC `2FA4` unless `lc_veh_pow_var_err_dis` (`0x80042402`, stock=0.0 -)=1).
 - **Thermal & Oil:** `KF_EWPFCOOL` (`0x800552A6`, 8×6, -), `KF_GBTR` (`0x800574F2`, 8×6, -), `KF_OZTEMPMDL` (`0x800572FA`, 4×4, °C), `KF_POELREG_ERR` (`0x80057866`, 4×4, hPa).
 
 ---
@@ -97,7 +97,7 @@ Torque-Efficiency Reference (DO NOT confuse with base spark!):
 Always tune **model before targets** in this exact order:
 
 ### Mod 1: 3-Stage Intake Manifold (DISA Swap on 328i N52)
-1. **Enable Hardware & Air-Charge Model:** Set `S_EISYEV_DISAISTON` (`0x80061B6F`, stock=1.0 0/1)=1, `S_DISAD_APP` (`0x8005BEB7`, stock=0.0 0/1)=0, `K_NKW_DISA1` (`0x80061B42`, stock=3270.0 rpm)=3270, `K_NKW_DISA2` (`0x80061B44`, stock=4470.0 rpm)=4470, load 330i `RFVISTNN_WEIGHTS` (`0x8006125C`, 6×40, f32), `PIRGNN_WEIGHTS` (`0x80061640`, 6×40, f32), `KF_DISA` (`0x80057EB2`, 8×6, -), and `ip_vim_1_sp` (`0x80041040`, 4×2, 0/1) / `ip_vim_2_sp` (`0x80041048`, 4×2, 0/1).
+1. **Enable Hardware & Air-Charge Model:** Set `S_EISYEV_DISAISTON` (`0x80061B6F`, stock=1.0 -)=1, `S_DISAD_APP` (`0x8005BEB7`, stock=0.0 -)=0, `K_NKW_DISA1` (`0x80061B42`, stock=3270.0 rpm)=3270, `K_NKW_DISA2` (`0x80061B44`, stock=4470.0 rpm)=4470, load 330i `RFVISTNN_WEIGHTS` (`0x8006125C`, 6×40, -), `PIRGNN_WEIGHTS` (`0x80061640`, 6×40, -), `KF_DISA` (`0x80057EB2`, 8×6, -), and `ip_vim_1_sp` (`0x80041040`, 4×2, 0/1) / `ip_vim_2_sp` (`0x80041048`, 4×2, 0/1).
 2. **Lift Full-Load Power Cap:** Update `KL_LAMX` (`0x8005D9C6`, 1×18, %), `KL_LAMX_2` (`0x8005DA12`, 1×18, %), `KL_LAMX_FV` (`0x8005DA5E`, 1×18, %), `KL_LAMX_FV_2` (`0x8005DAAA`, 1×18, %) to 330i filling curves.
 3. **Verify Flap Switching & Trims:** Log `Nkw`, `VIMPWM_1`, `VIMPWM_2`, `MAF_KGH_MES`, `FAC_LAM_LIM[1]`, `FAC_LAM_LIM[2]` across a 2000–6500 RPM pull; confirm smooth airflow transitions at 3270 and 4470 RPM with trims within ±3%.
 4. **Reconcile Spark & Torque Reference:** Update `KF_ZW_VT98` (`0x80061F16`, 20×16, °), `KF_ZW_VT_VL98` (`0x8006271E`, 20×4, °), and `KF_ZWOPT_VT` (`0x8005EC76`, 20×16, °) only after trims are clean and knock is zero.

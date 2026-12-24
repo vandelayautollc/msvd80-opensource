@@ -12,6 +12,7 @@ Every entry carries verification metadata (in XDF descriptions and Tuning Contro
 - **Emulator / Dual-Code Verified (`emu` / `code`):** Confirmed via live Unicorn execution, TriCore call-site/register-tracking alignment, and/or multi-source cross-architecture alignment. High confidence.
 - **Ported / Code-Mined (`ported` / `mined`):** Automatically ported across firmware versions via ABI-normalized TriCore alignment or structural code mining. High statistical precision, but **not individually dyno-tested** — always inspect stock raw/physical values in TunerPro against a known factory `.0da` before editing!
 - **WIP / Unmatched Structural Tables:** Code-verified memory bounds, dimensions, and data types from interpolation call sites, where the exact OEM symbol name was not conclusively recovered. Treat strictly as research references.
+- **Provenance & Cross-Check Tags (`Text basis:` / `Symbol doubtful:`):** On MSV80/MSV80.1 XDFs, every item carries a plain-English functional title (`Title [symbol]`), description, and code-traced `"Signal (unit)"` axis labels. Descriptions explicitly flag `Text basis:` when a functional summary is decoded from symbol structure or surrounding TriCore code rather than direct documentation, and `Symbol doubtful:` when code-traced input signals disagree with an assigned symbol so you double-check before editing.
 
 ### Mandatory Verification Before Tuning a Running Engine
 1. Load a **known stock factory calibration** from your own SP-Daten into TunerPro alongside the XDF and verify that stock axis breakpoints and cell values are physically sensible (RPM, temperature, degrees, lambda, hPa) before making any change.
@@ -24,13 +25,13 @@ Every entry carries verification metadata (in XDF descriptions and Tuning Contro
 
 ### MSV80 & MSV80.1 (7 Terminal Layouts × 2 Formats = 14 XDFs)
 Every shared MSV80 (`9QKM*`) and MSV80.1 (`9RKM*`/`9QK1*`) build has identical ASW code and calibration layout, so each pair is drop-in compatible with both MSV80 and MSV80.1:
-- `MSV80_9QKML00S_{2MB_Full,256KB_CalOnly}.xdf` *(Gold Master — 6,067 items)*
-- `MSV80_9QKMK80S_{2MB_Full,256KB_CalOnly}.xdf` *(5,470 items)*
-- `MSV80_9QKMJ00S_{2MB_Full,256KB_CalOnly}.xdf` *(5,324 items)*
-- `MSV80_9QKMI20S_{2MB_Full,256KB_CalOnly}.xdf` *(5,288 items)*
-- `MSV80_9QKMH53S_{2MB_Full,256KB_CalOnly}.xdf` *(5,301 items)*
-- `MSV80_9QKMG70S_{2MB_Full,256KB_CalOnly}.xdf` *(5,265 items)*
-- `MSV80_9QKMD00S_{2MB_Full,256KB_CalOnly}.xdf` *(4,642 items)*
+- `MSV80_9QKML00S_{2MB_Full,256KB_CalOnly}.xdf` *(Gold Master — 6,071 items: 1,733 named maps, 143 WIP maps, 681 shared axes, 3,514 scalars)*
+- `MSV80_9QKMK80S_{2MB_Full,256KB_CalOnly}.xdf` *(5,474 items)*
+- `MSV80_9QKMJ00S_{2MB_Full,256KB_CalOnly}.xdf` *(5,327 items)*
+- `MSV80_9QKMI20S_{2MB_Full,256KB_CalOnly}.xdf` *(5,291 items)*
+- `MSV80_9QKMH53S_{2MB_Full,256KB_CalOnly}.xdf` *(5,304 items)*
+- `MSV80_9QKMG70S_{2MB_Full,256KB_CalOnly}.xdf` *(5,268 items)*
+- `MSV80_9QKMD00S_{2MB_Full,256KB_CalOnly}.xdf` *(4,645 items)*
 
 ### MSD80 & MSD81 (3 Pure-Stock Layouts × 2 Formats = 6 XDFs)
 - `MSD81_IJE0S_{2MB_Full,256KB_CalOnly}.xdf` *(N54 — 4,297 items, pure stock)*

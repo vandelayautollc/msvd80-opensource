@@ -6,6 +6,8 @@
 
 1. **20 Validated TunerPro 1.70 `.xdf` Files (`2MB_Full` + `256KB_CalOnly` pairs):**
    - **MSV80 & MSV80.1 (14 files — 100% of terminal SP-Daten layouts):** `9QKML00S`, `9QKMK80S`, `9QKMJ00S`, `9QKMI20S`, `9QKMH53S`, `9QKMG70S`, `9QKMD00S`.
+     - **Plain-English Titles & Functional Descriptions:** Every named table and scalar is titled `Plain-English Name [symbol]` (e.g., `Raised Rev Limit, Automatic [id_n_max_h_at]`), organized across 30 subsystem categories, with a plain-English functional description and provenance tags (`Text basis:` when decoded from symbol structure/code context; `Symbol doubtful:` when code-traced inputs disagree with an earlier symbol match).
+     - **Code-Traced Axis Signals & Physical Scalings:** Map X/Y axes carry code-traced `"Signal (unit)"` headings (e.g., `"Engine speed (rpm)"`, `"Relative air charge (%)"`) and solved physical conversion formulas verified against factory calibration values and TriCore call-site dataflow.
    - **MSD80 & MSD81 (6 pure-stock files):** `MSD81_IJE0S` (N54), `MSD80_I8A0S` (N54), `MSD80_I960S` (N53).
 2. **Universal Multi-DME Checksum Verifier & Fixer (`dme_crc.py` / `msv80_crc.py`):**
    - Verified across **all 5 E-series DME families** (`MSV70`, `MSV80`, `MSV80.1`, `MSD80`, `MSD81`) and **all 36 TC1796 SP-Daten SWID layouts**.

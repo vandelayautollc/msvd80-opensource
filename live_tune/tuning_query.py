@@ -565,10 +565,10 @@ class TuningPack:
                 "title": "Rev Limiters & Vehicle Speed Limiters (Vmax)",
                 "order": [
                     "1. Check lv_at (0=MT, 1=AT) and GEAR to confirm which gear rev-limit table is active.",
-                    "2. Adjust id_n_max_mt/at (soft) together with id_n_max_h_mt/amt (hard) and coolant-gated ip_n_max_1__tco / ip_n_max_2__tco.",
+                    "2. Adjust id_n_max_mt/at (soft) together with id_n_max_h_mt/at/at_man/amt (raised/hard) and coolant-gated ip_n_max_1__tco / ip_n_max_2__tco.",
                     "3. For Vmax, update c_vs_max_0_dft..c_vs_max_3 (verify tire speed rating).",
                 ],
-                "tables": ["id_n_max_mt", "id_n_max_at", "id_n_max_h_mt", "id_n_max_h_amt", "ip_n_max_1__tco", "ip_n_max_2__tco"],
+                "tables": ["id_n_max_mt", "id_n_max_at", "id_n_max_h_mt", "id_n_max_h_at", "id_n_max_h_at_man", "id_n_max_h_amt", "ip_n_max_1__tco", "ip_n_max_2__tco"],
                 "scalars": ["c_vs_max_0_dft", "c_vs_max_1", "c_vs_max_2", "c_vs_max_3", "c_vs_max_hys"],
                 "signals": ["Nkw", "N", "GEAR", "lv_at", "VS", "TCO"],
             },

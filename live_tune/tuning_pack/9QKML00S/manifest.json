@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T00:29:36Z",
+  "generated_at": "2026-12-24T23:13:11Z",
   "profile": "9QKML00S",
   "program_id": "7639564A",
   "cal_default": "S8614163.0da",
@@ -42,9 +42,9 @@
     ]
   },
   "stats": {
-    "total_signals": 1455,
+    "total_signals": 1524,
     "signals_by_role": {
-      "axis_internal": 284,
+      "axis_internal": 353,
       "other": 85,
       "thermal_oil": 57,
       "airflow_load": 17,
@@ -57,16 +57,16 @@
       "dtc_flag": 397,
       "dtc_status": 397
     },
-    "inferred_axis_signals": 284,
+    "inferred_axis_signals": 353,
     "kwp_verified_signals": 276,
-    "total_named_tables": 1480,
-    "tier1_tuning_tables": 1058,
-    "tier1_tables_with_axis_ram": 680,
-    "all_tables_with_axis_ram": 1002,
-    "all_tables_with_output_ram": 642,
-    "l2_protected_tables": 53,
-    "tuning_scalars": 1518,
+    "total_named_tables": 1733,
+    "tier1_tuning_tables": 1312,
+    "tier1_tables_with_axis_ram": 917,
+    "all_tables_with_axis_ram": 1218,
+    "all_tables_with_output_ram": 760,
+    "l2_protected_tables": 55,
+    "tuning_scalars": 2040,
     "l2_protected_scalars": 95,
-    "elapsed_sec": 4.61
+    "elapsed_sec": 4.68
   }
 }

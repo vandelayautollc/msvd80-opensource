@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T00:29:40Z",
+  "generated_at": "2026-12-24T23:13:11Z",
   "profile": "9QKMI20S",
   "program_id": "7602220A",
   "cal_default": "S8608329.0da",
@@ -42,20 +42,20 @@
     ]
   },
   "stats": {
-    "total_signals": 342,
+    "total_signals": 395,
     "signals_by_role": {
-      "axis_internal": 342
+      "axis_internal": 395
     },
-    "inferred_axis_signals": 342,
+    "inferred_axis_signals": 395,
     "kwp_verified_signals": 0,
-    "total_named_tables": 1432,
-    "tier1_tuning_tables": 853,
-    "tier1_tables_with_axis_ram": 535,
-    "all_tables_with_axis_ram": 1008,
-    "all_tables_with_output_ram": 616,
-    "l2_protected_tables": 53,
-    "tuning_scalars": 1142,
+    "total_named_tables": 1606,
+    "tier1_tuning_tables": 1135,
+    "tier1_tables_with_axis_ram": 800,
+    "all_tables_with_axis_ram": 1152,
+    "all_tables_with_output_ram": 694,
+    "l2_protected_tables": 55,
+    "tuning_scalars": 1524,
     "l2_protected_scalars": 81,
-    "elapsed_sec": 4.31
+    "elapsed_sec": 4.62
   }
 }
